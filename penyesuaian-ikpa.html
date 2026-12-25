@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penyesuaian IKPA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--r:#C0392B;--rt:#A31515;--rd:#8E2A1F;--rdd:#6B1E15;--y:#F4C430;--kuning:#D9A400;--yb:#FFF8E1;--krem:#FDEBCF;--trek:#F8E4DC;--bg:#F9F7F2;--ink:#1F2937;--muted:#6B7280;--line:#EADFD3;
+  --ok:#15803D;--ok-bg:#E3F6E6;--bad:#B91C1C;--bad-bg:#FDE3E1;--warn:#92400E;--warn-bg:#FFF1CC;--ungu:#5B21B6;--ungu-bg:#EBE1FC;--biru:#1E40AF;--biru-bg:#D9E8FD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{padding:14px 16px 24px;max-width:1500px;margin:0 auto}
+a{color:var(--rt);font-weight:600}
+.hide{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.nw{white-space:nowrap}.isi{flex:1;min-width:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+svg.ik{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+/* tab */
+.tabs{display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14.5px;font-weight:700;display:flex;gap:9px;align-items:center;padding:10px 22px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:#FFFBF4;color:var(--ink);cursor:pointer}
+.tabs button svg{color:var(--rd)}.tabs button[aria-selected=true]{background:var(--rt);border-color:var(--rt);color:#fff}.tabs button[aria-selected=true] svg{color:var(--y)}
+/* kartu & kontrol */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:14px 16px}
+.panel{border-radius:0 0 14px 14px;border-top:0;margin-bottom:12px;background:#FFFDF9}
+.card>h2{font-size:14.5px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center}.card>h2 svg{color:var(--rd)}.card>h2 .isi{min-width:180px}
+.fil{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:flex-end}
+.fil label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;color:#4B5563}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #DDD0C2;border-radius:9px;padding:7px 10px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.btn{font:inherit;font-weight:600;font-size:13px;display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid #DDD0C2;background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn svg.ik{width:16px;height:16px}.btn:hover{background:var(--yb);border-color:var(--y)}.btn:disabled{opacity:.5;cursor:default}
+.btn.garis{color:var(--rt);border-color:var(--rt)}.btn.pri{background:var(--rt);border-color:var(--rt);color:#fff}.btn.pri:hover{background:var(--rdd)}
+.btn.sm{padding:4px 9px;font-size:12px}
+button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.kpi{border-radius:12px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;align-content:start;border:0;font:inherit;text-align:left;color:inherit;min-width:0;width:100%}
+button.kpi{cursor:pointer}button.kpi:hover{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.kpi .bulat{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.kpi>.s{grid-column:1/-1}.kpi .l{font-weight:600;font-size:12.5px;line-height:1.3}.kpi .v{font-size:25px;font-weight:800;line-height:1.2}.kpi .s{font-size:11.5px;color:#4B5563;line-height:1.35}
+.k-y{background:#FFF3D6}.k-y .bulat{background:#FBDD93;color:var(--rd)}.k-ok{background:var(--ok-bg)}.k-ok .bulat{background:#B4E6BA;color:var(--ok)}
+.k-bad{background:var(--bad-bg)}.k-bad .bulat{background:#F9BDB9;color:var(--bad)}.k-ungu{background:var(--ungu-bg)}.k-ungu .bulat{background:#D3BEF7;color:var(--ungu)}
+.yoy b{font-size:13px;color:var(--ink)}.tautan{font:inherit;font-weight:600;color:var(--rt);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+/* grafik */
+.g3{display:grid;gap:12px;grid-template-columns:1.35fr 1fr 1.15fr;margin-bottom:12px}.g3b{display:grid;gap:12px;grid-template-columns:1fr 1fr 1.15fr}
+.g3>.card,.g3b>.card{min-width:0}
+.tren svg:not(.ik){display:block;width:100%;height:auto;overflow:visible}.tren text{font:11.5px Inter,"Segoe UI",sans-serif;fill:var(--muted)}.tren text.n{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.donat{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}.donat svg{width:170px;height:170px;flex-shrink:0}
+.leg{display:grid;gap:12px}.leg>button{all:unset;cursor:pointer;display:flex;gap:9px;border-radius:6px}.leg>button:hover b{text-decoration:underline}.leg i{width:14px;height:14px;border-radius:4px;margin-top:3px;flex-shrink:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:var(--krem);text-align:left;font-weight:600;padding:6px 8px;white-space:nowrap}td{padding:5.5px 8px;border-bottom:1px solid #F3EAE0;vertical-align:middle}
+th:first-child{border-radius:7px 0 0 7px}th:last-child{border-radius:0 7px 7px 0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.num b{font-size:13.5px}
+.bar{height:13px;background:var(--trek);border-radius:0 4px 4px 0;min-width:60px}.bar i{display:block;height:100%;background:var(--r);border-radius:0 4px 4px 0;min-width:2px}
+tr.klik{cursor:pointer}tr.klik:hover td{background:var(--yb)}
+tr.total td{background:var(--krem);font-weight:700;border-bottom:0}
+.catat{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+#tip{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.14);border-radius:9px;padding:7px 11px;font-size:12px;pointer-events:none;max-width:260px}#tip b{display:block;font-size:14px}
+/* chip */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:7px;font-size:11.5px;font-weight:700;background:#F3F4F6;color:#4B5563;white-space:nowrap}
+.c-ok{background:var(--ok-bg);color:var(--ok)}.c-bad{background:var(--bad-bg);color:var(--bad)}.c-warn{background:var(--warn-bg);color:var(--warn)}.c-biru{background:var(--biru-bg);color:var(--biru)}.c-ungu{background:var(--ungu-bg);color:var(--ungu)}.c-tgl{background:#E8EEF7;color:#27364B}
+.msg{border-radius:10px;padding:9px 13px;margin:10px 0;font-size:13px;border-left:4px solid}
+.msg.bad{background:var(--bad-bg);color:#7F1D1D;border-color:var(--bad)}.msg.warn{background:var(--yb);color:#7C3A0B;border-color:var(--y)}.msg.info{background:#EAF1FD;color:var(--biru);border-color:#2563EB}.msg.ok{background:var(--ok-bg);color:#14532D;border-color:var(--ok)}
+/* tab 2 */
+.mode{display:flex;gap:6px 20px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.mode label{display:flex;gap:7px;align-items:center;cursor:pointer}.mode input{accent-color:var(--rt);width:17px;height:17px;margin:0}
+.kepala{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.kepala .rumah{width:52px;height:52px;border-radius:12px;background:#FBDD93;color:var(--rd);display:grid;place-items:center;flex-shrink:0}.kepala .rumah svg{width:30px;height:30px}
+.kepala h2{margin:0;font-size:17px;line-height:1.3}.mini{display:grid;grid-template-columns:repeat(5,minmax(98px,1fr));gap:8px;flex:1 1 560px}.mini .kpi{padding:9px 10px;align-items:center}.mini .kpi .bulat{width:32px;height:32px}.mini .kpi .v{font-size:20px}.mini .kpi .l{font-size:11.5px}
+.dua{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px;align-items:start}
+.garis-waktu{position:relative;padding-left:22px}.garis-waktu::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:#E9B7B0}
+.it{position:relative;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:10px;background:#fff}.it::before{content:"";position:absolute;left:-22px;top:14px;width:14px;height:14px;border-radius:50%;border:3px solid var(--rt);background:#fff}
+.it.pilih{box-shadow:0 0 0 2px var(--y)}
+.kv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3px 14px;margin-top:8px;font-size:12.5px}.kv>div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px}.kv .k{color:#4B5563;font-weight:600}.kv .penuh{grid-column:1/-1}
+.asli{white-space:pre-wrap;overflow-wrap:anywhere}
+.cat{background:var(--yb);border:1px solid #F3DFA0;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:12.5px}.cat b{color:var(--rd)}
+.tolak{background:#FBF1F0;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:12.5px}
+.aksi{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.rinci{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.banding{table-layout:fixed}.banding th:first-child,.banding td:first-child{width:118px;font-weight:600;color:#4B5563}.banding td{vertical-align:top;overflow-wrap:anywhere}.banding th.a{background:#CFE0FA}.banding th.b{background:#E0D0FA}.banding .gulir{max-height:190px;overflow:auto}.banding tr.sama td:not(:first-child){background:#FDE9E7}
+.awas{display:flex;gap:12px;background:var(--bad-bg);border-radius:11px;padding:11px 14px;margin-bottom:10px}.awas svg{color:var(--bad);width:30px;height:30px}.awas b{color:var(--bad);font-size:14.5px}.awas.aman{background:var(--ok-bg)}.awas.aman b,.awas.aman svg{color:var(--ok)}
+.awas ul,.cara ol,.cara ul{margin:4px 0 0 17px;padding:0}
+.cara{background:#FFFBF4;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:12.5px}
+.periksa{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:10px;background:#FFFBF4}.periksa .row{margin-top:7px}
+summary{cursor:pointer;font-weight:600;color:var(--rd)}
+@media (max-width:1080px){.kpis{grid-template-columns:repeat(3,1fr)}.g3,.g3b{grid-template-columns:1fr 1fr}.g3>.card:last-child,.g3b>.card:last-child{grid-column:1/-1}.dua{grid-template-columns:1fr}}
+@media (max-width:680px){.kpis,.mini{grid-template-columns:1fr 1fr}.g3,.g3b,.kv{grid-template-columns:1fr}main{padding:10px}.tabs button{padding:9px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab1" aria-controls="hal1" aria-selected="true"></button>
+    <button role="tab" id="tab2" aria-controls="hal2" aria-selected="false"></button>
+  </div>
+
+  <section id="hal1" role="tabpanel" aria-labelledby="tab1">
+    <div class="card panel">
+      <div class="fil">
+        <label>Tahun<select id="fTahun" class="pilihTahun"></select></label>
+        <label>Periode (Tanggal ND)<select id="fPeriode"></select></label>
+        <label>Jalur Pengajuan<select id="fJalur"><option value="">Semua Jalur</option><option value="Satker">Jalur Satker</option><option value="Eselon I">Jalur Eselon I / K/L</option></select></label>
+        <label>Sumber Pengajuan<select id="fSumber" style="width:175px"></select></label>
+        <span class="isi"></span>
+        <span class="small muted" id="infoDb" aria-live="polite"></span>
+        <button class="btn" id="btnLink">Tambah / ganti link</button>
+        <button class="btn garis" id="btnMuat"></button>
+      </div>
+      <div id="kartuLink" class="hide" style="margin-top:12px">
+        <p class="muted small" style="margin:0 0 8px">Isi tahun, tempel link Google Sheet-nya, lalu Simpan. Bisa tahun baru atau tahun sebelumnya (dipakai untuk menghitung yoy). Berlaku untuk semua orang yang membuka Toring. Database harus dibagikan sebagai "Siapa saja yang memiliki link: <b>Viewer</b>", dengan judul kolom yang sama.</p>
+        <div class="row" style="flex-wrap:nowrap"><input id="tahunBaru" type="number" min="2020" max="2100" aria-label="Tahun database" style="width:90px"><input id="link" class="isi" aria-label="Link Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…"><button class="btn pri" id="btnSimpan">Simpan</button></div>
+        <div id="linkMsg"></div>
+      </div>
+      <div id="kpis" class="kpis"></div>
+    </div>
+    <div id="pesan1"></div>
+    <div id="grafik"></div>
+  </section>
+
+  <section id="hal2" role="tabpanel" aria-labelledby="tab2" class="hide">
+    <div class="card panel">
+      <div class="mode" id="mode" role="radiogroup" aria-label="Jenis pencarian"><b>Pencarian:</b>
+        <label><input type="radio" name="m" value="satker" checked> Satker</label><label><input type="radio" name="m" value="nd"> Nomor ND / Dokumen</label><label><input type="radio" name="m" value="kl"> K/L</label><label><input type="radio" name="m" value="kppn"> KPPN</label><span class="isi"></span><button class="btn sm" id="btnBersih">Bersihkan pencarian</button>
+      </div>
+      <div class="fil">
+        <label class="isi" style="min-width:200px"><span id="lblQ">Kode / Nama Satker</span><input id="q" type="search" list="saran" autocomplete="off"><datalist id="saran"></datalist></label>
+        <label>Tahun<select class="pilihTahun"></select></label>
+        <label>Indikator IKPA<select id="cInd" style="width:155px"></select></label>
+        <label>Status<select id="cStatus"><option value="">Semua Status</option><option>Disetujui</option><option>Ditolak</option><option>Pending</option></select></label>
+        <label>Sumber Pengajuan<select id="cJalur"><option value="">Semua Sumber</option><option>Satker</option><option>Eselon I</option></select></label>
+        <label>Potensi Duplikasi<select id="cPot" style="width:135px"><option value="">Semua</option><option value="ada">Hanya yang berpotensi</option><option value="lintas">Hanya lintas jalur</option></select></label>
+        <button class="btn pri" id="btnCari"></button>
+      </div>
+    </div>
+    <div id="pesan2"></div>
+    <div id="kepala"></div>
+    <div class="dua"><div class="card" id="riwayat"></div><div id="analisis"></div></div>
+  </section>
+</main>
+<div id="tip" class="hide" role="status"></div>
+<script>
+'use strict';
+/* ===== PENGATURAN ===== */
+var FIREBASE = 'https://toring-ikpa-apps-default-rtdb.asia-southeast1.firebasedatabase.app';
+var JALUR_LINK = '/penyesuaian_db', JALUR_PERIKSA = '/penyesuaian_verifikasi';
+var DB_BAWAAN = { 2026: { id: '1vbLgJnkG5IsIc0dgJCQfPrS83wYIAGM4DjZltLxfQ7U', gid: '2093435254' } };   // cadangan bila Firebase tidak terjangkau
+var KOLOM_WAJIB = ['No', 'Nomor ND', 'Tanggal ND', 'Indikator', 'Kode Satker', 'Status'];
+var K_SUMBER = 'Nama Kanwil DJPb/Eselon I K/L', K_CATATAN = 'Perbaikan/Catatan';
+var XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js', XLSX_SRI = 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT';
+/* Referensi nama KPPN (database hanya memuat kodenya). Sumber: Indikator Pelaksanaan Anggaran KPPN, Februari 2026. */
+var NAMA_KPPN = {"100":"Banyuwangi","101":"Sumbawa Besar","102":"Pangkalan Bun","103":"Bau-Bau","104":"Saumlaki","105":"Kutacane","106":"Sibolga","107":"Tanjung Pandan","109":"Baturaja","110":"Barabai","111":"Ruteng","112":"Tobelo","113":"Wamena","115":"Magelang","116":"Kotabumi","117":"Putussibau","118":"Tegal","119":"Sidikalang","120":"Dumai","121":"Manna","122":"Takengon","123":"Medan II","124":"Tebing Tinggi","125":"Balige","126":"Metro Lampung","127":"Tangerang","128":"Sukabumi","129":"Kudus","130":"Cilacap","131":"Jember","132":"Singaraja","133":"Jakarta IV","134":"Semarang II","135":"Surabaya II","136":"Makassar II","137":"Batam","138":"Serui","139":"Jakarta V","141":"Timika","142":"Painan","143":"Kuala Tungkal","144":"Lahat","145":"Liwa","146":"Curup","147":"Kuningan","148":"Klaten","149":"Wonosari","150":"Blitar","151":"Tanjung","152":"Nunukan","153":"Tanjung Redep","154":"Amlapura","155":"Benteng","156":"Kolaka","157":"Raha","158":"Kotamobagu","159":"Bangko","160":"Sekayu","161":"Rangkasbitung","162":"Sragen","163":"Purwodadi","164":"Banjarnegara","165":"Sidoarjo","166":"Tuban","167":"Sanggau","168":"Pelaihari","169":"Selong","170":"Makale","171":"Bekasi","172":"Atambua","173":"Masohi","174":"Larantuka","175":"Jakarta VI","176":"Wates","177":"Sinjai","178":"Mamuju","179":"Bitung","180":"Marisa","181":"Mukomuko","182":"Jakarta VII","185":"Tanjung Selor","001":"Banda Aceh","002":"Langsa","003":"Meulaboh","004":"Medan I","005":"Pematang Siantar","006":"Padang Sidempuan","007":"Gunung Sitoli","008":"Pekanbaru","009":"Tanjung Pinang","010":"Padang","011":"Bukittinggi","012":"Jambi","013":"Sungai Penuh","014":"Palembang","015":"Pangkal Pinang","016":"Bengkulu","017":"Bandar Lampung","018":"Jakarta I","019":"Jakarta II","020":"Serang","021":"Purwakarta","022":"Bandung I","023":"Bogor","024":"Cirebon","025":"Tasikmalaya","026":"Semarang I","027":"Purworejo","028":"Surakarta","029":"Purwokerto","030":"Yogyakarta","031":"Surabaya I","032":"Malang","033":"Madiun","034":"Kediri","035":"Bondowoso","036":"Pamekasan","037":"Denpasar","038":"Mataram","039":"Kupang","040":"Ende","041":"Waingapu","042":"Pontianak","043":"Palangkaraya","044":"Sampit","045":"Banjarmasin","046":"Samarinda","047":"Balikpapan","048":"Tarakan","049":"Manado","050":"Gorontalo","051":"Palu","052":"Poso","053":"Luwuk","054":"Makassar I","055":"Watampone","056":"Bantaeng","057":"Pare - Pare","058":"Palopo","059":"Majene","060":"Kendari","061":"Ambon","062":"Ternate","063":"Jayapura","064":"Biak","065":"Manokwari","066":"Sorong","067":"Fak - Fak","068":"Merauke","070":"Lubuk Linggau","071":"Bima","072":"Pekalongan","073":"Bojonegoro","074":"Tapaktuan","075":"Rantau Prapat","076":"Tanjung Balai Asahan","077":"Sijunjung","078":"Muara Bungo","079":"Sintang","080":"Buntok","081":"Kotabaru","082":"Toli - Toli","083":"Tahuna","084":"Tual","085":"Nabire","086":"Karawang","087":"Sumedang","088":"Jakarta III","089":"Lhokseumawe","090":"Solok","091":"Lubuk Sikaping","092":"Rengat","093":"Singkawang","094":"Ketapang","095":"Bandung II","096":"Garut","097":"Pati","098":"Mojokerto","099":"Pacitan"};
+var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+var TW_ROMAWI = ['I', 'II', 'III', 'IV'];
+
+/* ===== PEMBACA PERIODE — salinan apa adanya dari ikpa-notes/app/Logic.gs ===== */
+function str_(v) { return v === null || v === undefined ? '' : String(v).trim(); }
+function pad_(v, n) { var s = str_(v).replace(/\D/g, ''); return s ? ('000000' + s).slice(-n) : ''; }
+function normSatker(v) { return pad_(v, 6); }
+/** Untuk kolom DB: angka → 6 digit; teks gelondongan Eselon I ("41 Satker lingkup …") dibiarkan apa adanya. */
+function kodeSatkerDb(v) { var s = str_(v).replace(/^'/, ''); return /^\d{1,6}$/.test(s) ? pad_(s, 6) : s; }
+/** Tanggal apa pun (Date, 'YYYY-MM-DD', 'DD/MM/YYYY', 'DD-MM-YYYY', '17 July 2026') -> 'DD-MM-YYYY'. */
+function fmtTgl(v) {
+  if (v === null || v === undefined || v === '') return '';
+  var d;
+  if (Object.prototype.toString.call(v) === '[object Date]') d = v;
+  else {
+    var s = str_(v), m;
+    if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/))) return ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) + '-' + m[3];
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return ('0' + m[3]).slice(-2) + '-' + ('0' + m[2]).slice(-2) + '-' + m[1];
+    var bl = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, agt: 8, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, des: 12, dec: 12 };
+    if ((m = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/)) && bl[m[2].slice(0, 3).toLowerCase()])
+      return ('0' + m[1]).slice(-2) + '-' + ('0' + bl[m[2].slice(0, 3).toLowerCase()]).slice(-2) + '-' + m[3];
+    d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+  }
+  return ('0' + d.getDate()).slice(-2) + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + d.getFullYear();
+}
+function normNd_(v) { return str_(v).toUpperCase().replace(/\s+/g, ''); }
+function normDok_(v) { return str_(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+/* ---------------- periode (TW / bulan) yang tertulis bebas di Catatan, Nomor Dokumen, Kronologis */
+
+var BLN_NAMA_ = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+var BLN_SINGKAT_ = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+var ROMAWI_KE_ = { 'I': 1, 'II': 2, 'III': 3, 'IV': 4, '1': 1, '2': 2, '3': 3, '4': 4 };
+var RX_BULAN_ = '(?:januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|sept|agt|ags|jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des)';
+var RX_ANGKA_TW_ = '(?:IV|III|II|I|[1-4])';
+var RX_PEMISAH_ = '(?:\\s*(?:,|&|\\/|dan|s\\.?\\s?d\\.?|sd|hingga|sampai|-|–|—)\\s*)';
+
+function bulanKe_(s) {
+  s = str_(s).toLowerCase();
+  for (var i = 0; i < 12; i++) if (BLN_NAMA_[i] === s || (s.length >= 3 && BLN_NAMA_[i].indexOf(s) === 0)) return i + 1;
+  return s === 'agt' || s === 'ags' ? 8 : 0;
+}
+
+/** Urai deretan seperti "I dan II", "I - IV", "2,3", "I s.d. III" menjadi daftar triwulan. */
+function uraiDaftarTw_(grup) {
+  var tok = grup.toUpperCase().replace(/TRIWULAN|TW|T\.W\.?/g, ' ').match(/IV|III|II|I|[1-4]|S\.?\s?D\.?|SD|HINGGA|SAMPAI|-|–|—|[,&\/]|DAN/g) || [];
+  var hasil = [], prev = 0, rentang = false;
+  tok.forEach(function (t) {
+    if (ROMAWI_KE_[t]) {
+      var n = ROMAWI_KE_[t];
+      if (rentang && prev) for (var k = prev; k <= n; k++) { if (hasil.indexOf(k) < 0) hasil.push(k); }
+      else if (hasil.indexOf(n) < 0) hasil.push(n);
+      prev = n; rentang = false;
+    } else rentang = /^(S|HINGGA|SAMPAI|-|–|—)/.test(t);
+  });
+  return hasil;
+}
+
+function labelTw_(q) {
+  q = q.slice().sort(); var romawi = ['', 'I', 'II', 'III', 'IV'];
+  var berurutan = q.every(function (v, i) { return i === 0 || v === q[i - 1] + 1; });
+  if (q.length >= 3 && berurutan) return 'TW ' + romawi[q[0]] + '–' + romawi[q[q.length - 1]];
+  return 'TW ' + q.map(function (v) { return romawi[v]; }).join(', ');
+}
+
+function labelBulan_(b, tahun) {
+  b = b.slice().sort(function (x, y) { return x - y; });
+  var berurutan = b.every(function (v, i) { return i === 0 || v === b[i - 1] + 1; });
+  var s = b.length >= 3 && berurutan ? BLN_SINGKAT_[b[0] - 1] + '–' + BLN_SINGKAT_[b[b.length - 1] - 1] : b.map(function (v) { return BLN_SINGKAT_[v - 1]; }).join(', ');
+  return s + (tahun ? ' ' + tahun : '');
+}
+
+/**
+ * Baca periode dari teks bebas. Mengenali: "TW I", "Tw. 2", "Triwulan III", "Triwulan I dan Triwulan II", "TW I - IV", "TW 2,3", "Q2",
+ * serta bulan ("Juni 2026", "bulan Juli", "Juli - September 2026"). Bulan yang didahului tanggal ("24 Mei 2026") dianggap tanggal
+ * kejadian, bukan periode. Bulan hanya dipakai bila tidak ada triwulan (opts.tanpaBulan = true untuk mengabaikannya).
+ * Hasil: {tw:[1..4], bulan:[1..12], tahun, q:[triwulan setara], label} atau null.
+ */
+function parsePeriode(teks, opts) {
+  var t = str_(teks), tw = [], bulan = [], tahun = '', m;
+  if (!t) return null;
+  var rxTw = new RegExp('\\b(?:triwulan|triw|tw|t\\.w\\.?|kuartal)\\s*[.:]?\\s*(' + RX_ANGKA_TW_ + '(?:' + RX_PEMISAH_ + '(?:(?:triwulan|triw|tw|kuartal)\\s*[.:]?\\s*)?' + RX_ANGKA_TW_ + '\\b)*)\\b', 'gi');
+  while ((m = rxTw.exec(t))) uraiDaftarTw_(m[1]).forEach(function (n) { if (tw.indexOf(n) < 0) tw.push(n); });
+  var rxQ = /\bq\s?([1-4])\b/gi;
+  while ((m = rxQ.exec(t))) { var n = +m[1]; if (tw.indexOf(n) < 0) tw.push(n); }
+  if (!tw.length && !(opts && opts.tanpaBulan)) {
+    var rxB = new RegExp('(?<![\\d]\\s)(?<!\\d)\\b(?:bulan\\s+)?(' + RX_BULAN_ + ')\\b\\.?(?:' + RX_PEMISAH_ + '(' + RX_BULAN_ + ')\\b\\.?)?(?:\\s+(20\\d{2}))?', 'gi');
+    while ((m = rxB.exec(t))) {
+      var b1 = bulanKe_(m[1]), b2 = m[2] ? bulanKe_(m[2]) : 0;
+      if (!b1) continue;
+      var daftar = [b1];
+      if (b2) { daftar = []; if (b2 >= b1 && /(-|–|—|s\.?\s?d|sd|hingga|sampai)/i.test(m[0])) for (var k = b1; k <= b2; k++) daftar.push(k); else daftar = [b1, b2]; }
+      daftar.forEach(function (v) { if (bulan.indexOf(v) < 0) bulan.push(v); });
+      if (m[3]) tahun = m[3];
+    }
+  }
+  if (!tw.length && !bulan.length) return null;
+  tw.sort(); bulan.sort(function (x, y) { return x - y; });
+  var q = tw.slice();
+  bulan.forEach(function (v) { var k = Math.ceil(v / 3); if (q.indexOf(k) < 0) q.push(k); });
+  q.sort();
+  return { tw: tw, bulan: bulan, tahun: tahun, q: q, label: tw.length ? labelTw_(tw) : labelBulan_(bulan, tahun) };
+}
+
+/** Periode satu baris DB / permohonan: Catatan lebih dulu, lalu Nomor Dokumen, lalu Kronologis (hanya triwulan, karena bulan di kronologis biasanya tanggal kejadian). */
+function periodeBaris(r) {
+  var sumber = [['Catatan', r['Perbaikan/Catatan'], false], ['Nomor Dokumen', r['Nomor Dokumen'], false], ['Kronologis', r['Kronologis'], true]];
+  for (var i = 0; i < sumber.length; i++) {
+    var p = parsePeriode(sumber[i][1], { tanpaBulan: sumber[i][2] });
+    if (p) { p.sumber = sumber[i][0]; return p; }
+  }
+  return null;
+}
+
+/* ===== BACA GOOGLE SHEET (tanpa login, tanpa Apps Script) ===== */
+function idDariLink(link) {
+  var s = String(link || '').trim(), m = s.match(/\/spreadsheets\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]{20,})/), g = s.match(/[?#&]gid=(\d+)/);
+  return m ? { id: m[1], gid: g ? g[1] : '' } : null;
+}
+function uraiCsv(t) {
+  var R = [], r = [], c = '', q = false;
+  for (var i = 0; i < t.length; i++) {
+    var x = t[i];
+    if (q) { if (x !== '"') c += x; else if (t[i + 1] === '"') { c += '"'; i++; } else q = false; }
+    else if (x === '"') q = true;
+    else if (x === ',') { r.push(c); c = ''; }
+    else if (x === '\n') { r.push(c.replace(/\r$/, '')); R.push(r); r = []; c = ''; }
+    else c += x;
+  }
+  if (c || r.length) { r.push(c); R.push(r); }
+  return R;
+}
+function urlSheet(db) { return 'https://docs.google.com/spreadsheets/d/' + db.id; }
+async function ambilCsv(url) {
+  var r;
+  try { r = await fetch(url, { credentials: 'omit', cache: 'no-store' }); } catch (e) { return null; }   // tidak dibagikan → dialihkan ke login → diblokir browser
+  return r.ok && /csv/.test(r.headers.get('content-type') || '') ? uraiCsv(await r.text()) : null;
+}
+/** {kolom, rows:[{_baris, kolom...}]}. 'export' didahulukan karena isinya utuh; 'gviz' mengosongkan sel yang jenisnya beda dari mayoritas kolom. */
+async function bacaDb(db) {
+  var u = urlSheet(db), terbuka = false, jalur = [u + '/export?format=csv'];
+  if (db.gid) jalur.unshift(u + '/export?format=csv&gid=' + db.gid);
+  jalur.push(u + '/gviz/tq?tqx=out:csv&headers=1&sheet=Sheet1');
+  for (var i = 0; i < jalur.length; i++) {
+    var R = await ambilCsv(jalur[i]);
+    if (!R) continue;
+    terbuka = true;
+    var h = (R[0] || []).map(function (s) { return s.trim(); });
+    if (!KOLOM_WAJIB.every(function (k) { return h.indexOf(k) >= 0; })) continue;
+    var rows = R.slice(1).map(function (r, n) { var o = { _baris: n + 2 }; h.forEach(function (k, j) { if (k) o[k] = (r[j] || '').trim(); }); return o; })
+      .filter(function (o) { return o['Nomor ND'] || o['Kode Satker'] || o['Indikator']; });
+    return { kolom: h.filter(Boolean), rows: rows };
+  }
+  throw new Error(terbuka ? 'File terbuka, tetapi tidak ada sheet dengan judul kolom ' + KOLOM_WAJIB.join(', ') + ' di baris pertama. Buka sheet yang benar, lalu salin link-nya dari bilah alamat.'
+    : 'Database tidak bisa dibaca. Pastikan link-nya benar, bentuknya Google Sheet (bukan .xlsx), dan akses umumnya "Siapa saja yang memiliki link: Viewer". Bila sudah benar, periksa koneksi internet.');
+}
+
+/* ===== MODEL: satu-satunya tempat data ditafsirkan; kedua tab memakai hasil yang sama ===== */
+function rapikan(s) { return str_(s).replace(/\s+/g, ' '); }
+function judulKata(s) {
+  return rapikan(s).toLowerCase().replace(/(^|[\s(\/.-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); })
+    .replace(/\b(Dan|Di|Ke|Untuk)\b/g, function (m) { return m.toLowerCase(); }).replace(/\b(Ri|Bkpm|Bpn|Bnn|Bkkbn|Mpr|Dpr|Dpd|Tni|Kpu|Bph|Lkpp)\b/g, function (m) { return m.toUpperCase(); });
+}
+/** Ejaan nama Kanwil disatukan ("Provinsi", "D.I.", "DKI" tidak membedakan). */
+function kunciSumber(nama) { return rapikan(nama).toLowerCase().replace(/\b(provinsi|d\.i\.|dki)\s*/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function setObjek(r) {
+  var t = (r['Nomor Dokumen'] || '') + '\n' + (r[K_CATATAN] || ''), kro = {}, jb = {}, rev = {}, m;
+  var rk = /(?:^|[^\d])(\d{4})\.([A-Z]{3})\b/g; while ((m = rk.exec(t))) kro[m[1] + '.' + m[2]] = 1;
+  var rj = /(?:belanja|jb|jenbel)\s+(pegawai|barang|modal|bantuan sosial|bansos)|(?:^|[^\d.,\/-])(5[1237])(?![\d.\/-])/gi;
+  while ((m = rj.exec(r[K_CATATAN] || ''))) jb[m[2] || { pegawai: 51, barang: 52, modal: 53 }[m[1].toLowerCase()] || 57] = 1;
+  var rr = /revisi\s*ke\s*-?\s*0*(\d+)/gi; while ((m = rr.exec(r['Nomor Dokumen'] || ''))) rev[m[1]] = 1;
+  return { kro: Object.keys(kro), jb: Object.keys(jb), rev: Object.keys(rev) };
+}
+function bacaTanggal(s) { var m = fmtTgl(s).match(/^(\d\d)-(\d\d)-(\d{4})$/); return m ? { d: +m[1], b: +m[2], t: +m[3], urut: m[3] + m[2] + m[1] } : null; }
+function susun(rows, tahun) {
+  var namaS = {};
+  var P = rows.map(function (r, i) {
+    var kode = kodeSatkerDb(r['Kode Satker']), sumber = r[K_SUMBER] || '', kanwil = sumber.match(/Kanwil DJPb[^\n]*/i), t = bacaTanggal(r['Tanggal ND']);
+    var jalur = kanwil || /WPB|KPN/i.test(r['Nomor ND']) ? 'Satker' : 'Eselon I', nm = rapikan(kanwil && jalur === 'Satker' ? kanwil[0] : sumber), ks = kunciSumber(nm);
+    (namaS[ks] = namaS[ks] || {})[nm] = (namaS[ks][nm] || 0) + 1;
+    var bln = !t ? 0 : t.t < tahun ? 1 : t.t > tahun ? 12 : t.b;   // ND bertahun lain masuk ke ujung tahun supaya jumlah tren = total
+    var kl = /^\d{3}$/.test(r['K/L']) ? r['K/L'] : '';
+    return {
+      i: i, r: r, no: r['No'], satker: /^\d{6}$/.test(kode) ? kode : '', teksSatker: rapikan(r['Kode Satker']), jalur: jalur, sumber: ks, namaSumber: nm,
+      indikator: rapikan(r['Indikator']) || '(indikator kosong)', nd: normNd_(r['Nomor ND']), dok: normDok_(r['Nomor Dokumen']), catatan: normDok_(r[K_CATATAN]),
+      status: rapikan(r['Status']) || 'Pending', tgl: t, bulan: bln, tw: Math.ceil(bln / 3), luarTahun: !!t && t.t !== tahun,
+      kl: kl, namaKl: kl ? judulKata(r['Nama K/L']) : '', kppn: /^\d{1,3}$/.test(r['Kode KPPN']) ? pad_(r['Kode KPPN'], 3) : '', periode: periodeBaris(r), objek: setObjek(r), lampiran: []
+    };
+  });
+  var tampil = {}; Object.keys(namaS).forEach(function (k) { tampil[k] = Object.keys(namaS[k]).sort(function (a, b) { return namaS[k][b] - namaS[k][a]; })[0]; });
+  P.forEach(function (p) { p.namaSumber = tampil[p.sumber]; });
+  return P;
+}
+
+/* ---- sheet lampiran ↔ baris gelondongan ("33 Satker lingkup …") ---- */
+function normTeks(s) { return ' ' + str_(s).toLowerCase().replace(/direktorat jenderal/g, 'ditjen').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function dasarSheet(n) { return normTeks(n.replace(/_.*$/, '')).trim(); }
+/** Mengisi p.lampiran = [{sheet, cara}] untuk pengajuan tanpa kode satker. Urutan bukti: disebut → jumlah satker cocok → nama sheet → ND yang sama → satu-satunya sheet K/L itu. */
+function tautkanLampiran(P, L) {
+  var nama = Object.keys(L).filter(function (n) { return Object.keys(L[n].satker).length; }), G = P.filter(function (p) { return !p.satker; });
+  G.forEach(function (p) {
+    p.lampiran = [];
+    var teks = normTeks([p.r[K_CATATAN], p.r['Nomor Dokumen'], p.r['Keterangan'], p.r['Kronologis'], p.r['Komponen']].join(' ')), ident = normTeks(p.teksSatker + ' ' + p.namaSumber);
+    var mj = p.teksSatker.match(/(\d+)\s*satker/i), jml = mj ? +mj[1] : 0, pasang = function (a, cara) { p.lampiran = a.map(function (n) { return { sheet: n, cara: cara }; }); };
+    var terbaik = function (skor) { var mx = 0, h = []; nama.forEach(function (n) { var s = skor(n); if (s > mx) { mx = s; h = [n]; } else if (s && s === mx) h.push(n); }); return h; };
+    var sebut = (teks.match(/ sheet ([a-z0-9 ]+)/) || [])[1];
+    var h = terbaik(function (n) {
+      if (p.nd.length > 6 && L[n].kepala.indexOf(p.nd) >= 0) return 99;
+      if (!sebut) return 0;
+      var a = sebut.split(' '), b = normTeks(n).trim().split(' '), k = 0; while (k < b.length && a[k] === b[k]) k++; return k;
+    });
+    if (h.length) return pasang(h, 'disebut di database');
+    if (jml && p.kl) {
+      h = terbaik(function (n) { var c = Object.keys(L[n].satker).length, s = Math.abs(c - jml) / jml; return L[n].kl[p.kl] >= c * 0.5 && s <= 0.1 ? 1 - s : 0; });
+      if (h.length) return pasang(h, 'jumlah satker cocok');
+    }
+    h = terbaik(function (n) { var d = dasarSheet(n); return d.length >= 3 && ident.indexOf(' ' + d + ' ') >= 0 ? d.length : 0; });
+    if (h.length) return pasang(h, 'nama sheet cocok');
+  });
+  G.forEach(function (p) {
+    if (p.lampiran.length) return;
+    var s = G.filter(function (x) { return x.nd === p.nd && x.lampiran.length; })[0];
+    if (s) { p.lampiran = s.lampiran.map(function (l) { return { sheet: l.sheet, cara: 'satu surat dengan No ' + s.no }; }); return; }
+    if (!p.kl) return;
+    var c = nama.filter(function (n) { return L[n].kl[p.kl] >= Object.keys(L[n].satker).length * 0.8; }), mj = p.teksSatker.match(/(\d+)\s*satker/i);
+    if (c.length === 1 && (!mj || Math.abs(Object.keys(L[c[0]].satker).length - mj[1]) <= mj[1] * 0.25)) p.lampiran = [{ sheet: c[0], cara: 'satu-satunya lampiran K/L ini' }];
+  });
+}
+function satkerPengajuan(p, L) {
+  if (p.satker) return [p.satker];
+  var s = {}; p.lampiran.forEach(function (l) { Object.keys(L[l.sheet].satker).forEach(function (k) { s[k] = 1; }); }); return Object.keys(s);
+}
+
+/* ---- potensi duplikasi ---- */
+function irisan(a, b) { return a.filter(function (x) { return b.indexOf(x) >= 0; }); }
+var IND_SEMUA = /^(seluruh indikator ikpa|pengecualian nilai ikpa)$/i;
+/** null = bukan potensi duplikasi. level: 'kuat' | 'verif'. Alasan ditulis supaya pemeriksa bisa menilai sendiri. */
+function nilaiPasangan(a, b) {
+  if (a.status === 'Ditolak' || b.status === 'Ditolak') return null;   // pengajuan ulang setelah ditolak itu wajar
+  var semua = IND_SEMUA.test(a.indikator) || IND_SEMUA.test(b.indikator);
+  if (a.indikator !== b.indikator && !semua) return null;
+  var alasan = [semua && a.indikator !== b.indikator ? 'Salah satu pengajuan mencakup seluruh indikator' : 'Indikator sama: ' + a.indikator], pa = a.periode, pb = b.periode, terbaca = false;
+  if (pa && pb) {
+    var bl = pa.bulan.length && pb.bulan.length && !pa.tw.length && !pb.tw.length;
+    if (!irisan(bl ? pa.bulan : pa.q, bl ? pb.bulan : pb.q).length) return null;
+    terbaca = true; alasan.push(pa.label === pb.label ? 'Periode sama: ' + pa.label : 'Periode beririsan: ' + pa.label + ' ⇄ ' + pb.label);
+  }
+  var beda = function (k) { return a.objek[k].length && b.objek[k].length && !irisan(a.objek[k], b.objek[k]).length; };
+  if (beda('kro') || beda('jb')) return null;                            // KRO / jenis belanja jelas berbeda
+  var samaRev = irisan(a.objek.rev, b.objek.rev);
+  if (a.indikator === 'Revisi DIPA' && beda('rev')) return null;         // revisi yang dimohonkan berbeda
+  var bukti = 0, tambah = function (t) { bukti++; alasan.push(t); };
+  if (a.nd === b.nd) tambah('Nomor ND sama');
+  if (a.dok && a.dok === b.dok) tambah('Nomor dokumen sama'); else if (samaRev.length) tambah('Revisi DIPA yang sama: ke-' + samaRev.join(', ke-'));
+  if (a.catatan && a.catatan === b.catatan) tambah('Isi Perbaikan/Catatan sama');
+  if (!terbaca) alasan.push('Periode belum terbaca pada ' + (!pa && !pb ? 'kedua pengajuan' : 'No ' + (pa ? b : a).no));
+  return { level: bukti && (terbaca || a.indikator === 'Revisi DIPA') ? 'kuat' : 'verif', alasan: alasan };
+}
+function cariPasangan(P, L) {
+  var grup = {}, hasil = [], G = P.filter(function (p) { return !p.satker && p.lampiran.length; });
+  var catat = function (a, b, n, satker, lamp) {
+    n.a = a; n.b = b; n.lintas = a.jalur !== b.jalur; n.satker = satker; n.lampiran = lamp || '';
+    n.kunci = [satker.length === 1 ? satker[0] : 'G', a.no, b.no].join('_').replace(/[.#$\/\[\]\s]/g, '-'); hasil.push(n);
+  };
+  P.forEach(function (p) { if (p.satker) (grup[p.satker] = grup[p.satker] || []).push(p); });
+  Object.keys(grup).forEach(function (k) { var a = grup[k]; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) { var n = nilaiPasangan(a[i], a[j]); if (n) catat(a[i], a[j], n, [k]); } });
+  G.forEach(function (g, x) {
+    var anggota = satkerPengajuan(g, L), nm = g.lampiran.map(function (l) { return l.sheet; }).join(', '), cara = 'Satker tercantum di sheet lampiran "' + nm + '" (' + g.lampiran[0].cara + ')';
+    anggota.forEach(function (k) { (grup[k] || []).forEach(function (p) { var n = nilaiPasangan(g, p); if (n) { n.level = 'verif'; n.alasan.push(cara); catat(g, p, n, [k], nm); } }); });
+    G.slice(x + 1).forEach(function (h) {
+      var n = nilaiPasangan(g, h); if (!n) return;
+      var s = irisan(anggota, satkerPengajuan(h, L)); if (!s.length) return;
+      n.alasan.push(s.length + ' satker yang sama di lampiran kedua pengajuan'); if (g.nd !== h.nd || g.indikator === h.indikator) catat(g, h, n, s, nm);
+    });
+  });
+  var urut = { kuat: 0, verif: 1 };
+  return hasil.sort(function (a, b) { return urut[a.level] - urut[b.level] || b.lintas - a.lintas || Math.max(b.a.i, b.b.i) - Math.max(a.a.i, a.b.i); });
+}
+
+/* ---- angka dashboard: selalu dihitung dari daftar pengajuan yang tersaring ---- */
+function hitungPer(P, f) { var h = {}; P.forEach(function (p) { var k = f(p); if (k) h[k] = (h[k] || 0) + 1; }); return h; }
+function urutkan(h) { return Object.keys(h).map(function (k) { return [k, h[k]]; }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); }); }
+function ringkas(P, pasangan) {
+  var ada = {}; P.forEach(function (p) { ada[p.i] = 1; });
+  var pas = pasangan.filter(function (x) { return x.hasil !== 'bukan' && (ada[x.a.i] || ada[x.b.i]); }), kena = {};
+  pas.forEach(function (x) { [x.a.i, x.b.i].forEach(function (i) { if (ada[i]) kena[i] = 1; }); });
+  var st = hitungPer(P, function (p) { return p.status; });
+  return {
+    total: P.length, surat: Object.keys(hitungPer(P, function (p) { return p.nd; })).length,
+    disetujui: st.Disetujui || 0, ditolak: st.Ditolak || 0, pending: P.length - (st.Disetujui || 0) - (st.Ditolak || 0),
+    potensi: Object.keys(kena).length, pasangan: pas.length, lintas: pas.filter(function (x) { return x.lintas; }).length, kuat: pas.filter(function (x) { return x.level === 'kuat'; }).length
+  };
+}
+
+
+/* ===== WEB WORKER ===== */
+var KODE_WORKER = "/* Dijalankan di Web Worker (setelah pustaka XLSX): membaca seluruh sheet lampiran dan menulis file ekspor. */\nself.onmessage = function (e) {\n  var d = e.data;\n  try {\n    if (d.aksi === 'ekspor') {\n      var wbx = XLSX.utils.book_new();\n      d.sheet.forEach(function (s) { var ws = XLSX.utils.aoa_to_sheet(s.isi); ws['!cols'] = s.isi[0].map(function (h) { return { wch: /Catatan|Kronologis|Alasan|Alasan/.test(h) ? 50 : Math.max(12, String(h).length + 2) }; }); ws['!autofilter'] = { ref: ws['!ref'] }; XLSX.utils.book_append_sheet(wbx, ws, s.nama); });\n      var buf = XLSX.write(wbx, { type: 'array', bookType: 'xlsx', compression: true });\n      return self.postMessage({ ok: true, id: d.id, buf: buf }, [buf]);\n    }\n    var wb = XLSX.read(d.buf, { type: 'array', dense: true, cellHTML: false }), ref = {}, L = {}, kenal = {};\n    d.kode.forEach(function (k) { kenal[k] = 1; });\n    var baris = function (n) { return XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '', raw: false, blankrows: true }).map(function (r) { return r.map(function (v) { return String(v).trim(); }); }); };\n    var semua = {}; wb.SheetNames.forEach(function (n) { semua[n] = baris(n); });\n    wb.SheetNames.forEach(function (n) {\n      var h = semua[n][0] || [], a = h.indexOf('SATKER'), b = h.indexOf('NMSATKER'), c = h.indexOf('KL'), e = h.indexOf('NMDEPT');\n      if (a < 0 || b < 0 || c < 0 || e < 0) return;\n      semua[n].slice(1).forEach(function (r) { if (/^\\d{6}$/.test(r[a])) ref[r[a]] = [r[b], r[c], r[e]]; }); semua[n] = null;\n    });\n    wb.SheetNames.forEach(function (n) {\n      var A = semua[n]; if (!A || d.wajib.every(function (k) { return (A[0] || []).indexOf(k) >= 0; })) return;\n      var o = { satker: {}, kl: {}, judul: [], baris: {}, kepala: A.slice(0, 3).map(function (r) { return r.join(' '); }).join(' ').toUpperCase().replace(/\\s+/g, '') }, judul = null, akhir = [];\n      A.forEach(function (r, i) {\n        var ada = false;\n        r.forEach(function (v, j) {\n          var m = v.match(/^'?(\\d{6})(?:\\s*[-–].*)?$/), dipa = !m && v.match(/\\b\\d{3}\\.\\d{2}\\.\\d\\.(\\d{6})\\b/), k = (m || dipa || [])[1];\n          if (!k || !(ref[k] || kenal[k] || dipa || /satker|^kode$/i.test((judul || akhir)[j] || ''))) return;\n          ada = true; (o.satker[k] = o.satker[k] || []); if (o.satker[k].indexOf(i) < 0) o.satker[k].push(i);\n        });\n        if (ada) { if (!judul) { judul = akhir; o.judul = judul; } o.baris[i] = r; }\n        else if (r.filter(Boolean).length >= 2 && !judul) akhir = r;\n      });\n      Object.keys(o.satker).forEach(function (k) { if (ref[k]) o.kl[ref[k][1]] = (o.kl[ref[k][1]] || 0) + 1; });\n      L[n] = o;\n    });\n    self.postMessage({ ok: true, id: d.id, ref: ref, lampiran: L });\n  } catch (x) { self.postMessage({ ok: false, id: d.id, pesan: String(x && x.message || x) }); }\n};\n";
+/* ===== ALAT BANTU TAMPILAN ===== */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function kotak(jenis, teks) { return '<div class="msg ' + jenis + '">' + esc(teks) + '</div>'; }
+function rb(n) { return n.toLocaleString('id-ID'); }
+function persen(a, b) { return b ? (a / b * 100).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '0%'; }
+var IK = {
+  batang: '<path d="M4 20V12M10 20V8M16 20V4M21 20H3"/>', cari: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', dok: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>', papan: '<path d="M8 5H5v16h14V5h-3"/><path d="M8 3h8v4H8zM8 12h8M8 16h6"/>',
+  cek: '<path d="m5 13 4 4L19 7"/>', silang: '<path d="M6 6l12 12M18 6 6 18"/>', jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', perisai: '<path d="M12 3 5 6v6c0 4.5 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/>', tren: '<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+  gedung: '<path d="M3 9 12 4l9 5zM5 20h14M6 10v7M10 10v7M14 10v7M18 10v7"/>', kal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', ulang: '<path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/>', awas: '<path d="M12 4 2.500 20h19z"/><path d="M12 10v4M12 17.200v.1"/>',
+  luar: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', unduh: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>', banding: '<path d="M8 4v16M16 4v16M3 8l5-4M21 16l-5 4"/>'
+};
+function ik(n) { return '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">' + IK[n] + '</svg>'; }
+function chipStatus(s) { return '<span class="chip ' + (s === 'Disetujui' ? 'c-ok">✓ ' : s === 'Ditolak' ? 'c-bad">✕ ' : 'c-warn">◷ ') + esc(s) + '</span>'; }
+function chipJalur(j) { return '<span class="chip ' + (j === 'Satker' ? 'c-biru">Satker' : 'c-ungu">Eselon I / K/L') + '</span>'; }
+function namaKppn(k) { return k ? 'KPPN ' + (NAMA_KPPN[k] || '(nama tidak ada di referensi)') : ''; }
+function tglPanjang(p) { return p.tgl ? p.tgl.d + ' ' + BLN[p.tgl.b - 1] + ' ' + p.tgl.t : p.r['Tanggal ND'] || 'tanpa tanggal'; }
+function linkBaris(p) { var db = DAFTAR[TAHUN]; return urlSheet(db) + '/edit#' + (db.gid ? 'gid=' + db.gid + '&' : '') + 'range=A' + p.r._baris + ':S' + p.r._baris; }
+/** Kolom database yang judulnya memuat "link/tautan/url" dan berisi alamat web → dokumen; bila tidak ada, baris aslinya di Google Sheet. */
+function tombolDokumen(p, teks) {
+  var k = KOLOM.filter(function (h) { return /link|tautan|url/i.test(h) && /^https?:\/\//i.test(p.r[h]); })[0];
+  return '<a class="btn sm garis" target="_blank" rel="noopener" href="' + esc(k ? p.r[k] : linkBaris(p)) + '">' + ik('luar') + (k ? 'Lihat dokumen' : 'Lihat di database') + (teks || '') + '</a>';
+}
+document.addEventListener('pointermove', function (e) {
+  var t = e.target.closest && e.target.closest('[data-tip]'), el = $('tip');
+  if (!t) { el.classList.add('hide'); return; }
+  tampilTip(t, e.clientX, e.clientY);
+});
+document.addEventListener('focusin', function (e) { var t = e.target.closest('[data-tip]'); if (t) { var k = t.getBoundingClientRect(); tampilTip(t, k.left + k.width / 2, k.top); } else $('tip').classList.add('hide'); });
+function tampilTip(t, x, y) {
+  var el = $('tip'), a = t.dataset.tip.split('|'); el.textContent = '';
+  var b = document.createElement('b'); b.textContent = a[0]; el.append(b, a.slice(1).join('|'));
+  el.classList.remove('hide'); el.style.left = Math.max(6, Math.min(x + 14, innerWidth - el.offsetWidth - 8)) + 'px'; el.style.top = Math.max(6, y - el.offsetHeight - 12) + 'px';
+}
+
+/* ===== KEADAAN ===== */
+var DAFTAR = {}, TAHUN = '', KOLOM = [], P = null, L = {}, REF = {}, X = null, PERIKSA = {}, LAMP = '', LALU = null, token = 0;   // LAMP: '' menunggu | 'ok' | pesan gagal
+var HASIL = [], TAMPIL = 20, PAS = [], IPAS = 0, BANDING = [], CARI = null;
+
+/* ===== PEMUATAN DATA ===== */
+var pekerja = null, antre = {}, nomor = 0;
+function siapkanPekerja() {
+  return pekerja = pekerja || fetch(XLSX_URL, { integrity: XLSX_SRI }).then(function (r) { if (!r.ok) throw new Error('pustaka Excel tidak terunduh'); return r.text(); }).then(function (lib) {
+    var w = new Worker(URL.createObjectURL(new Blob([lib, '\n', KODE_WORKER], { type: 'text/javascript' })));
+    w.onmessage = function (e) { var a = antre[e.data.id]; delete antre[e.data.id]; if (a) e.data.ok ? a[0](e.data) : a[1](new Error(e.data.pesan)); };
+    w.onerror = function (e) { Object.keys(antre).forEach(function (k) { antre[k][1](new Error(e.message || 'pembaca Excel berhenti')); }); antre = {}; pekerja = null; };
+    return w;
+  }).catch(function (e) { pekerja = null; throw e; });
+}
+function suruh(data, pindah) { return siapkanPekerja().then(function (w) { return new Promise(function (ok, gagal) { data.id = ++nomor; antre[data.id] = [ok, gagal]; w.postMessage(data, pindah || []); }); }); }
+
+async function ambilDaftar() {
+  DAFTAR = Object.assign({}, DB_BAWAAN);
+  try {
+    var d = await (await fetch(FIREBASE + JALUR_LINK + '.json', { cache: 'no-store' })).json() || {};
+    Object.keys(d).forEach(function (k) {   // isi dari luar: bentuknya diperiksa
+      var v = d[k] || {};
+      if (/^t20\d\d$/.test(k) && /^[A-Za-z0-9_-]{20,}$/.test(v.id)) DAFTAR[k.slice(1)] = { id: v.id, gid: /^\d+$/.test(v.gid) ? v.gid : '' };
+    });
+  } catch (e) { $('pesan1').innerHTML = kotak('warn', 'Daftar tahun di Toring tidak terbaca; yang tampil database bawaan.'); }
+}
+async function ambilPeriksa() {
+  var r = await fetch(FIREBASE + JALUR_PERIKSA + '/t' + TAHUN + '.json', { cache: 'no-store' });
+  if (!r.ok) throw new Error('kode ' + r.status);
+  return await r.json() || {};
+}
+function terapkanPeriksa() { (X || []).forEach(function (x) { var v = PERIKSA[x.kunci]; x.periksa = v && (v.hasil === 'bukan' || v.hasil === 'duplikat') ? v : null; x.hasil = x.periksa ? x.periksa.hasil : ''; }); }
+
+async function muat() {
+  var tk = ++token, db = DAFTAR[TAHUN];
+  P = null; X = null; L = {}; REF = {}; LAMP = ''; LALU = null; CARI = null; BANDING = []; PERIKSA = {}; HASIL = []; PAS = [];
+  isiTahun(); $('infoDb').textContent = 'Membaca database…'; $('pesan1').innerHTML = $('pesan2').innerHTML = ''; $('kpis').innerHTML = $('grafik').innerHTML = $('kepala').innerHTML = $('riwayat').innerHTML = $('analisis').innerHTML = '';
+  var periksa = ambilPeriksa().catch(function (e) { return { _gagal: String(e.message || e) }; });
+  try {
+    var d = await bacaDb(db); if (tk !== token) return;
+    KOLOM = d.kolom; P = susun(d.rows, +TAHUN);
+    var w = new Date(); $('infoDb').innerHTML = 'Dibaca dari database:<br><b>' + w.getDate() + ' ' + BLN[w.getMonth()] + ' ' + w.getFullYear() + ', ' + w.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + '</b>';
+    isiFilter(); gambar(); muatLalu(tk);
+  } catch (e) { if (tk === token) { $('infoDb').textContent = ''; $('pesan1').innerHTML = $('pesan2').innerHTML = kotak('bad', e.message); } return; }
+  try {
+    var r = await fetch(urlSheet(db) + '/export?format=xlsx', { credentials: 'omit', cache: 'no-store' }); if (!r.ok) throw new Error('kode ' + r.status);
+    var buf = await r.arrayBuffer(), h = await suruh({ aksi: 'baca', buf: buf, kode: P.map(function (p) { return p.satker; }).filter(Boolean), wajib: KOLOM_WAJIB }, [buf]);
+    if (tk !== token) return;
+    L = h.lampiran; REF = h.ref; LAMP = 'ok';
+  } catch (e) { if (tk !== token) return; LAMP = 'Sheet lampiran dan nama satker tidak terbaca (' + (e.message || e) + '). Potensi duplikasi hanya dihitung dari baris yang punya kode satker; klik Muat Ulang untuk mencoba lagi.'; }
+  PERIKSA = await periksa; if (tk !== token) return;
+  tautkanLampiran(P, L); X = cariPasangan(P, L); terapkanPeriksa();
+  var ps = (LAMP !== 'ok' ? kotak('warn', LAMP) : '') + (PERIKSA._gagal ? kotak('warn', 'Hasil pemeriksaan tim tidak terbaca (' + PERIKSA._gagal + '), jadi semua pasangan tampil sebagai belum diperiksa.') : '');
+  $('pesan1').innerHTML = $('pesan2').innerHTML = ps;
+  gambar();
+}
+function isiTahun() {
+  var o = Object.keys(DAFTAR).sort().reverse().map(function (t) { return '<option' + (t === TAHUN ? ' selected' : '') + '>' + t + '</option>'; }).join('');
+  document.querySelectorAll('.pilihTahun').forEach(function (s) { s.innerHTML = o; });
+}
+function isiFilter() {
+  var akhir = Math.max.apply(null, P.map(function (p) { return p.bulan; }).concat(1)), lama = $('fPeriode').value;
+  $('fPeriode').innerHTML = BLN.map(function (b, i) { return '<option value="s' + (i + 1) + '">s.d. ' + judulKata(BLN_NAMA_[i]) + '</option>'; }).reverse().join('') + TW_ROMAWI.map(function (t, i) { return '<option value="q' + (i + 1) + '">Hanya TW ' + t + '</option>'; }).join('');
+  $('fPeriode').value = lama || 's' + akhir;
+  var pilih = function (el, semua, isi) { var v = el.value; el.innerHTML = '<option value="">' + semua + '</option>' + isi.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>'; }).join(''); el.value = v; if (el.selectedIndex < 0) el.value = ''; };
+  var s = {}; P.forEach(function (p) { s[p.sumber] = p.namaSumber; });
+  pilih($('fSumber'), 'Semua Sumber', Object.keys(s).map(function (k) { return [k, s[k]]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }));
+  pilih($('cInd'), 'Semua Indikator', urutkan(hitungPer(P, function (p) { return p.indikator; })).map(function (x) { return [x[0], x[0]]; }));
+}
+function gambar() { if (!P) return; gambarDashboard(); cari(); }
+
+/* ===== TAB 1: DASHBOARD ===== */
+function dalamPeriode(p, v) { var n = +v.slice(1); return v[0] === 's' ? p.bulan <= n : p.tw === n; }
+function kpi(kelas, ikon, label, nilai, sub, data) { var t = data ? 'button' : 'div'; return '<' + t + ' class="kpi ' + kelas + '"' + (data ? ' data-ke="' + esc(data) + '"' : '') + '><span class="bulat">' + ik(ikon) + '</span><span><span class="l">' + label + '</span><br><span class="v">' + nilai + '</span></span><span class="s">' + sub + '</span></' + t + '>'; }
+function saring(P, per) { return P.filter(function (p) { return (!$('fJalur').value || p.jalur === $('fJalur').value) && (!$('fSumber').value || p.sumber === $('fSumber').value) && dalamPeriode(p, per); }); }
+/** "▲ x,xx% yoy": periode dan saringan yang sama di database tahun sebelumnya. Untuk tahun berjalan, tahun lalu dihitung sampai tanggal yang sama. */
+function yoy(D, per, hitung) {
+  var th = +TAHUN - 1, w = new Date(), batas = w.getFullYear() === +TAHUN ? (w.getMonth() + 1) * 100 + w.getDate() : 9999;
+  if (!DAFTAR[th]) return '<button class="tautan" data-link="' + th + '">Isi link ' + th + ' untuk yoy</button>';
+  if (!Array.isArray(LALU)) return LALU ? '<span title="' + esc(LALU) + '">yoy: database ' + th + ' tidak terbaca</span>' : 'menghitung yoy…';
+  var a = hitung(D), b = hitung(saring(LALU, per).filter(function (p) { return !p.tgl || p.tgl.t < th || (p.tgl.t === th ? p.tgl.b * 100 + p.tgl.d <= batas : batas === 9999); }));
+  if (!b) return 'yoy: tidak ada data ' + th;
+  var d = (a - b) / b * 100;
+  return '<span class="yoy" tabindex="0" data-tip="' + rb(b) + ' → ' + rb(a) + '|' + th + ' ke ' + TAHUN + (batas === 9999 ? '' : ', sampai tanggal yang sama') + '"><b>' + (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + Math.abs(d).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%</b> yoy</span>';
+}
+async function muatLalu(tk) {
+  var th = +TAHUN - 1, h; LALU = null; if (!DAFTAR[th]) return;
+  try { h = susun((await bacaDb(DAFTAR[th])).rows, th); } catch (e) { h = e.message; }
+  if (tk === token) { LALU = h; if (P) gambarDashboard(); }
+}
+function gambarDashboard() {
+  var per = $('fPeriode').value, D = saring(P, per), R = ringkas(D, X || []);
+  $('kpis').innerHTML = kpi('k-y', 'dok', 'Total Surat', rb(R.surat), yoy(D, per, function (a) { return ringkas(a, []).surat; })) + kpi('k-y', 'papan', 'Total Pengajuan', rb(R.total), yoy(D, per, function (a) { return a.length; })) +
+    kpi('k-ok', 'cek', 'Disetujui', rb(R.disetujui), persen(R.disetujui, R.total), 'status:Disetujui') + kpi('k-bad', 'silang', 'Ditolak', rb(R.ditolak), persen(R.ditolak, R.total), 'status:Ditolak') + kpi('k-y', 'jam', 'Pending', rb(R.pending), persen(R.pending, R.total), 'status:Pending') +
+    (X ? kpi('k-ungu', 'perisai', 'Potensi Duplikasi', rb(R.potensi), 'pengajuan (' + persen(R.potensi, R.total) + ')<br>' + rb(R.pasangan) + ' pasangan: ' + rb(R.kuat) + ' indikasi kuat, ' + rb(R.pasangan - R.kuat) + ' perlu verifikasi<br><b>Lihat detail →</b>', 'pot:ada') : kpi('k-ungu', 'perisai', 'Potensi Duplikasi', '…', 'membaca sheet lampiran'));
+
+  var luar = D.filter(function (p) { return p.luarTahun; }).length, tanpaTgl = D.filter(function (p) { return !p.bulan; }).length;
+  var perInd = urutkan(hitungPer(D, function (p) { return p.indikator; })), perKl = urutkan(hitungPer(D, function (p) { return p.kl; })), perKppn = urutkan(hitungPer(D, function (p) { return p.kppn; }));
+  var nmKl = {}; D.forEach(function (p) { if (p.kl) nmKl[p.kl] = p.namaKl; });
+  var tanpa = function (f, t) { var k = D.filter(function (p) { return !f(p); }).length; return k ? '<p class="catat">' + rb(k) + ' pengajuan ' + t + ' tidak masuk peringkat.</p>' : ''; };
+  var baris = function (a, f) { var mx = a.length ? a[0][1] : 1; return a.map(function (x, i) { return f(x, i, '<td class="num"><b>' + rb(x[1]) + '</b></td><td style="width:34%"><div class="bar"><i style="width:' + (x[1] / mx * 100) + '%"></i></div></td>'); }).join(''); };
+  var tr = function (x, nama, ke) { return '<tr class="klik" tabindex="0" data-ke="' + esc(ke) + '" data-tip="' + esc(rb(x[1]) + ' pengajuan|' + nama + ' · ' + persen(x[1], D.length)) + '">'; };
+  $('grafik').innerHTML = '<div class="g3">' +
+    '<div class="card tren"><h2>' + ik('tren') + '<span>Tren Pengajuan Penyesuaian IKPA</span></h2>' + svgTren(D, per) + '<p class="catat">Jumlah pengajuan per bulan Tanggal Surat/Nota Dinas.' + (luar ? ' ' + luar + ' pengajuan ber-ND tahun lain dihitung di Januari/Desember.' : '') + (tanpaTgl ? ' ' + tanpaTgl + ' pengajuan tanpa Tanggal ND tidak tergambar.' : '') + '</p></div>' +
+    '<div class="card"><h2>' + ik('batang') + '<span>Komposisi Pengajuan per Jalur</span></h2>' + donat(D) + '</div>' +
+    '<div class="card"><h2>' + ik('dok') + '<span>Distribusi Pengajuan per Indikator</span></h2><table><thead><tr><th>Indikator IKPA</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perInd, function (x, i, b) { return tr(x, x[0], 'ind:' + x[0]) + '<td>' + esc(x[0]) + '</td>' + b + '</tr>'; }) + '</tbody></table></div></div>' +
+    '<div class="g3b"><div class="card"><h2>' + ik('gedung') + '<span>Top 5 Pengajuan per K/L</span></h2><table><thead><tr><th>No.</th><th>Kementerian/Lembaga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perKl.slice(0, 5), function (x, i, b) { return tr(x, nmKl[x[0]], 'kl:' + x[0] + ' – ' + nmKl[x[0]]) + '<td>' + (i + 1) + '.</td><td>' + esc(nmKl[x[0]]) + '</td>' + b + '</tr>'; }) + '</tbody></table>' + tanpa(function (p) { return p.kl; }, 'tanpa kode K/L (#N/A di database)') + '</div>' +
+    '<div class="card"><h2>' + ik('gedung') + '<span>Top 5 Pengajuan per KPPN</span></h2><table><thead><tr><th>No.</th><th>Kode</th><th>Nama KPPN</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perKppn.slice(0, 5), function (x, i, b) { return tr(x, namaKppn(x[0]), 'kppn:' + x[0] + ' – ' + namaKppn(x[0])) + '<td>' + (i + 1) + '.</td><td>' + x[0] + '</td><td>' + esc(namaKppn(x[0]).replace('KPPN ', '')) + '</td>' + b + '</tr>'; }) + '</tbody></table>' + tanpa(function (p) { return p.kppn; }, 'tanpa kode KPPN') + '</div>' +
+    '<div class="card"><h2>' + ik('kal') + '<span>Status per Periode Pengajuan</span></h2>' + tabelStatus(D) + '</div></div>';
+}
+/** Garis halus (kubik monoton): melewati semua titik asli dan tidak pernah melampaui nilai di antara dua bulan. */
+function garisHalus(T) {
+  var n = T.length, m = [], k = [], i, s = T[0][0] + ',' + T[0][1];
+  for (i = 0; i < n - 1; i++) k[i] = (T[i + 1][1] - T[i][1]) / (T[i + 1][0] - T[i][0]);
+  for (i = 0; i < n; i++) m[i] = i === 0 ? k[0] || 0 : i === n - 1 ? k[n - 2] : k[i - 1] * k[i] <= 0 ? 0 : 2 * k[i - 1] * k[i] / (k[i - 1] + k[i]);
+  for (i = 0; i < n - 1; i++) { var h = (T[i + 1][0] - T[i][0]) / 3; s += ' C' + [T[i][0] + h, T[i][1] + m[i] * h, T[i + 1][0] - h, T[i + 1][1] - m[i + 1] * h, T[i + 1][0], T[i + 1][1]].map(function (v) { return Math.round(v * 100) / 100; }).join(','); }
+  return s;
+}
+function svgTren(D, per) {
+  var n = +per.slice(1), a = per[0] === 's' ? 1 : n * 3 - 2, z = per[0] === 's' ? n : n * 3, h = hitungPer(D, function (p) { return p.bulan; }), W = 520, H = 330, kiri = 34, bawah = 26, atas = 26;
+  var bl = []; for (var b = a; b <= z; b++) bl.push([b, h[b] || 0]);
+  var mx = Math.max.apply(null, bl.map(function (x) { return x[1]; }).concat(4)), skala = Math.pow(10, Math.floor(Math.log10(mx))), langkah = [0.2, 0.25, 0.5, 1, 2].map(function (k) { return k * skala; }).filter(function (k) { return k >= 1 && k % 1 === 0 && mx / k <= 4; })[0] || skala, puncak = Math.ceil(mx / langkah) * langkah;
+  var x = function (i) { return bl.length === 1 ? (kiri + W) / 2 : kiri + 14 + i * (W - kiri - 32) / (bl.length - 1); }, y = function (v) { return atas + (H - atas - bawah) * (1 - v / puncak); }, s = '';
+  for (var g = 0; g <= puncak; g += langkah) s += '<line x1="' + kiri + '" x2="' + W + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#EFE6DB"/><text x="' + (kiri - 7) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + rb(g) + '</text>';
+  var garis = garisHalus(bl.map(function (p, i) { return [x(i), y(p[1])]; }));
+  s += '<path d="M' + x(0) + ',' + y(0) + ' L' + garis + ' L' + x(bl.length - 1) + ',' + y(0) + 'Z" fill="#C0392B" opacity=".1"/><path d="M' + garis + '" fill="none" stroke="#C0392B" stroke-width="2" stroke-linejoin="round"/>';
+  bl.forEach(function (p, i) {
+    var lebar = bl.length > 1 ? (W - kiri - 32) / (bl.length - 1) : 80;
+    s += '<circle cx="' + x(i) + '" cy="' + y(p[1]) + '" r="4.500" fill="#C0392B" stroke="#fff" stroke-width="2"/><text class="n" x="' + x(i) + '" y="' + (y(p[1]) + (i && i < bl.length - 1 && p[1] < bl[i - 1][1] && p[1] < bl[i + 1][1] ? 20 : -11)) + '" text-anchor="middle">' + rb(p[1]) + '</text><text x="' + x(i) + '" y="' + (H - 7) + '" text-anchor="middle">' + BLN[p[0] - 1] + '</text>' +
+      '<rect x="' + (x(i) - lebar / 2) + '" y="0" width="' + lebar + '" height="' + H + '" fill="transparent" data-tip="' + rb(p[1]) + ' pengajuan|' + judulKata(BLN_NAMA_[p[0] - 1]) + ' ' + TAHUN + '"/>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tren pengajuan per bulan: ' + bl.map(function (p) { return BLN[p[0] - 1] + ' ' + p[1]; }).join(', ') + '">' + s + '</svg>';
+}
+var WARNA = { 'Satker': '#C0392B', 'Eselon I': '#D9A400' };
+function donat(D) {
+  var j = hitungPer(D, function (p) { return p.jalur; }), T = D.length, r = 62, K = 2 * Math.PI * r, geser = 0, s = '';
+  ['Satker', 'Eselon I'].forEach(function (k) {
+    var v = j[k] || 0, p = T ? v / T * K : 0; if (!v) return;
+    s += '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="' + WARNA[k] + '" stroke-width="30" stroke-dasharray="' + Math.max(0, p - (v === T ? 0 : 2)) + ' ' + K + '" stroke-dashoffset="' + -geser + '" transform="rotate(-90 90 90)" data-tip="' + rb(v) + ' pengajuan|Jalur ' + k + ' · ' + persen(v, T) + '"/>'; geser += p;
+  });
+  return '<div class="donat"><svg viewBox="0 0 180 180" role="img" aria-label="Komposisi jalur pengajuan">' + s + '<text x="90" y="90" text-anchor="middle" style="font:800 22px Inter,sans-serif" fill="#1F2937">' + rb(T) + '</text><text x="90" y="107" text-anchor="middle" style="font:500 11.5px Inter,sans-serif" fill="#4B5563">Pengajuan</text></svg><div class="leg">' +
+    ['Satker', 'Eselon I'].map(function (k) { return '<button data-ke="jalur:' + k + '"><i style="background:' + WARNA[k] + '"></i><span>Jalur ' + k + (k === 'Satker' ? '' : ' / K/L') + '<br><b>' + rb(j[k] || 0) + '</b> (' + persen(j[k] || 0, T) + ')</span></button>'; }).join('') + '</div></div>';
+}
+function tabelStatus(D) {
+  var b = function (nama, a, k) { var r = ringkas(a, []); return '<tr' + (k || '') + '><td class="nw">' + nama + '</td><td class="num">' + rb(r.total) + '</td>' + [r.disetujui, r.ditolak, r.pending].map(function (v) { return '<td class="num">' + rb(v) + '<br><span class="muted small">(' + persen(v, r.total) + ')</span></td>'; }).join('') + '</tr>'; };
+  return '<div style="overflow-x:auto"><table><thead><tr><th>Periode</th><th class="num">Total</th><th class="num">Disetujui</th><th class="num">Ditolak</th><th class="num">Pending</th></tr></thead><tbody>' + TW_ROMAWI.map(function (t, i) { var a = D.filter(function (p) { return p.tw === i + 1; }); return a.length ? b('TW ' + t + ' ' + TAHUN, a) : ''; }).join('') + b('Total', D, ' class="total"') + '</tbody></table></div><p class="catat">Triwulan menurut Tanggal ND, bukan periode nilai yang disesuaikan.</p>';
+}
+/** Klik pada dashboard → tab 2 dengan saringan yang sama. */
+function lompat(ke) {
+  var i = ke.indexOf(':'), k = ke.slice(0, i), v = ke.slice(i + 1);
+  $('q').value = $('cInd').value = $('cStatus').value = $('cPot').value = ''; $('cJalur').value = $('fJalur').value;
+  if (k === 'status') $('cStatus').value = v; if (k === 'pot') $('cPot').value = v; if (k === 'ind') $('cInd').value = v; if (k === 'jalur') $('cJalur').value = v;
+  if (k === 'kl' || k === 'kppn') { document.querySelector('input[name=m][value=' + k + ']').checked = true; gantiMode(); $('q').value = v; }
+  bukaTab(2); mulaiCari(); scrollTo(0, 0);
+}
+
+/* ===== TAB 2: CEK RIWAYAT & DUPLIKASI ===== */
+function modeCari() { return document.querySelector('input[name=m]:checked').value; }
+function namaSatker(k) { return REF[k] ? judulKata(REF[k][0]) : ''; }
+function gantiMode() {
+  var m = modeCari(), T = { satker: ['Kode / Nama Satker', 'Contoh: 694746, atau beberapa kode sekaligus'], nd: ['Nomor ND / Nomor Dokumen', 'Contoh: ND-1268/WPB.19/2026'], kl: ['Kode / Nama K/L', 'Contoh: 025 atau Kementerian Agama'], kppn: ['Kode / Nama KPPN', 'Contoh: 012 atau Jakarta II'] }[m];
+  $('lblQ').textContent = T[0]; $('q').placeholder = T[1]; $('q').value = ''; saran();
+}
+function saran() {
+  if (!P) return;
+  var m = modeCari(), q = $('q').value.trim().toLowerCase(), a = {};
+  P.forEach(function (p) { if (m === 'kl' && p.kl) a[p.kl + ' – ' + p.namaKl] = 1; if (m === 'kppn' && p.kppn) a[p.kppn + ' – ' + namaKppn(p.kppn)] = 1; if (m === 'satker' && p.satker) a[p.satker + ' – ' + namaSatker(p.satker)] = 1; if (m === 'nd') a[rapikan(p.r['Nomor ND'])] = 1; });
+  $('saran').innerHTML = Object.keys(a).filter(function (s) { return s.toLowerCase().indexOf(q) >= 0; }).sort().slice(0, 40).map(function (s) { return '<option value="' + esc(s) + '">'; }).join('');
+}
+/** Kata kunci → {uji(p), kode:[satker], judul, sub}. Pengajuan gelondongan ikut lewat daftar satker di sheet lampirannya. */
+function bacaKunci() {
+  var m = modeCari(), q = rapikan($('q').value), ql = q.toLowerCase(), awal = (q.match(/^(\d+)\s+–\s/) || [])[1];
+  if (!q) return { uji: function () { return true; }, kode: [], judul: 'Semua pengajuan', kosong: true };
+  if (m === 'satker') {
+    var kode = awal ? [pad_(awal, 6)] : (q.match(/\b\d{5,6}\b/g) || []).map(normSatker).filter(function (k, i, a) { return a.indexOf(k) === i; });
+    if (!kode.length) {
+      var dikenal = {}; P.forEach(function (p) { if (p.satker) dikenal[p.satker] = 1; }); Object.keys(L).forEach(function (n) { Object.keys(L[n].satker).forEach(function (k) { dikenal[k] = 1; }); });
+      kode = Object.keys(dikenal).filter(function (k) { return (REF[k] && REF[k][0].toLowerCase().indexOf(ql) >= 0) || k.indexOf(ql) >= 0; });
+    }
+    var ada = {}; kode.forEach(function (k) { ada[k] = 1; });
+    return { kode: kode, judul: kode.length === 1 ? namaSatker(kode[0]) || 'Nama satker tidak ada di ref KL' : 'Satker: ' + q,
+      uji: function (p) { return p.satker ? ada[p.satker] : satkerPengajuan(p, L).some(function (k) { return ada[k]; }) || (!kode.length && p.teksSatker.toLowerCase().indexOf(ql) >= 0); } };
+  }
+  if (m === 'nd') { var n = normDok_(q); return { kode: [], teks: n, judul: 'Nomor ND / Dokumen: ' + q, uji: function (p) { return n && (p.nd.replace(/[^A-Z0-9]/g, '').indexOf(n) >= 0 || p.dok.indexOf(n) >= 0); } }; }
+  if (m === 'kl') { var kk = awal || (/^\d{1,3}$/.test(q) ? pad_(q, 3) : ''); return { kode: [], judul: kk ? (P.filter(function (p) { return p.kl === kk; })[0] || {}).namaKl || 'K/L ' + kk : 'K/L: ' + q, uji: function (p) { return kk ? p.kl === kk : (p.namaKl + ' ' + p.namaSumber + ' ' + p.teksSatker).toLowerCase().indexOf(ql) >= 0; } }; }
+  var kp = awal || (/^\d{1,3}$/.test(q) ? pad_(q, 3) : '');
+  return { kode: [], judul: kp ? namaKppn(kp) : 'KPPN: ' + q, uji: function (p) { return kp ? p.kppn === kp : namaKppn(p.kppn).toLowerCase().indexOf(ql) >= 0 || (/kppn/i.test(p.teksSatker) && p.teksSatker.toLowerCase().indexOf(ql) >= 0); } };
+}
+function mulaiCari() { TAMPIL = 20; IPAS = 0; BANDING = []; cari(); }
+function cari() {
+  if (!P) return;
+  var K = CARI = bacaKunci(), ind = $('cInd').value, st = $('cStatus').value, jl = $('cJalur').value, pot = $('cPot').value, kena = {};
+  (X || []).forEach(function (x) { if (x.hasil !== 'bukan') [x.a, x.b].forEach(function (p) { (kena[p.i] = kena[p.i] || []).push(x); }); });
+  HASIL = P.filter(function (p) {
+    return K.uji(p) && (!ind || p.indikator === ind) && (!st || (st === 'Pending' ? p.status !== 'Disetujui' && p.status !== 'Ditolak' : p.status === st)) && (!jl || p.jalur === jl) &&
+      (!pot || (kena[p.i] || []).some(function (x) { return pot === 'ada' || x.lintas; }));
+  }).sort(function (a, b) { return (b.tgl ? b.tgl.urut : '') < (a.tgl ? a.tgl.urut : '') ? -1 : (b.tgl ? b.tgl.urut : '') > (a.tgl ? a.tgl.urut : '') ? 1 : b.i - a.i; });
+  var ada = {}; HASIL.forEach(function (p) { ada[p.i] = 1; });
+  PAS = (X || []).filter(function (x) { return (ada[x.a.i] || ada[x.b.i]) && (!K.kode.length || x.satker.some(function (k) { return K.kode.indexOf(k) >= 0; })) && (pot !== 'lintas' || x.lintas); });
+  PAS = PAS.filter(function (x) { return !x.hasil; }).concat(PAS.filter(function (x) { return x.hasil; }));   // yang belum diperiksa didahulukan
+  gambarKepala(kena); gambarRiwayat(kena); gambarAnalisis();
+}
+function gambarKepala() {
+  var R = ringkas(HASIL, PAS), K = CARI, s = K.kode.length === 1 ? K.kode[0] : '', gel = HASIL.filter(function (p) { return !p.satker; }).length, p1 = HASIL.filter(function (p) { return p.satker === s; })[0];
+  var kl = s ? (REF[s] ? judulKata(REF[s][2]) : p1 ? p1.namaKl : '') : '', kp = p1 ? p1.kppn : '';
+  var m = function (k, i, l, v) { return '<div class="kpi ' + k + '"><span class="bulat">' + ik(i) + '</span><span><span class="l">' + l + '</span><br><span class="v">' + v + '</span></span></div>'; };
+  $('kepala').innerHTML = '<div class="card kepala"><span class="rumah">' + ik('gedung') + '</span><div style="flex:1 1 260px;min-width:0">' + (s ? '<span class="chip c-warn">Satker</span> <b style="font-size:16px">' + esc(s) + '</b>' : '') + '<h2>' + esc(K.judul) + '</h2><div class="small muted">' +
+    (s ? 'K/L: ' + esc(kl || '-') + ' | KPPN: ' + esc(kp ? kp + ' – ' + namaKppn(kp) : '-') : rb(Object.keys(hitungPer(HASIL, function (p) { return p.satker; })).length) + ' satker, ' + rb(R.surat) + ' surat') + (gel ? ' | ' + gel + ' pengajuan gelondongan' : '') + '</div></div>' +
+    '<div class="mini">' + m('k-y', 'dok', 'Total Pengajuan', rb(R.total)) + m('k-ok', 'cek', 'Disetujui', rb(R.disetujui)) + m('k-y', 'jam', 'Pending', rb(R.pending)) + m('k-bad', 'silang', 'Ditolak', rb(R.ditolak)) + m('k-ungu', 'perisai', 'Potensi Duplikasi', X ? rb(R.potensi) : '…') + '</div></div>';
+}
+function kv(k, v, penuh) { return '<div' + (penuh ? ' class="penuh"' : '') + '><span class="k">' + k + '</span><span class="asli">' + (v ? esc(v) : '<span class="muted">-</span>') + '</span></div>'; }
+function itemRiwayat(p, kena) {
+  var x = (kena[p.i] || []).filter(function (y) { return PAS.indexOf(y) >= 0; }), r = p.r, lam = !p.satker && p.lampiran.length;
+  return '<div class="it' + (BANDING.indexOf(p) >= 0 ? ' pilih' : '') + '" data-i="' + p.i + '"><div class="row"><span class="chip c-tgl">' + esc(tglPanjang(p)) + '</span>' + chipJalur(p.jalur) + chipStatus(p.status) + (x.length ? '<button class="chip c-ungu" style="border:0;cursor:pointer;font-family:inherit" data-aksi="pas">⚠ ' + x.length + ' potensi duplikasi</button>' : '') + '<span class="isi"></span><span class="muted small">No ' + esc(p.no) + '</span></div>' +
+    '<div class="kv">' + kv('Indikator IKPA', p.indikator) + kv('Periode terbaca', p.periode ? p.periode.label + ' (dari ' + p.periode.sumber + ')' : 'belum terbaca') + kv('Nomor ND', r['Nomor ND']) + kv('Tanggal ND', r['Tanggal ND']) + kv('Nomor Dokumen', r['Nomor Dokumen']) + kv('Kode Satker', p.satker ? p.satker + (namaSatker(p.satker) ? ' – ' + namaSatker(p.satker) : '') : p.teksSatker, 1) + kv('Pengaju', r[K_SUMBER], 1) + '</div>' +
+    '<div class="cat"><b>Perbaikan/Catatan</b><div class="asli">' + (r[K_CATATAN] ? esc(r[K_CATATAN]) : '<span class="muted">(kosong di database)</span>') + '</div></div>' +
+    (r['Alasan Penolakan'] ? '<div class="tolak"><b>Alasan Penolakan</b><div class="asli">' + esc(r['Alasan Penolakan']) + '</div></div>' : '') +
+    (lam ? '<div class="small muted" style="margin-top:6px">Daftar satker: sheet "' + esc(p.lampiran.map(function (l) { return l.sheet; }).join('", "')) + '" (' + esc(p.lampiran[0].cara) + ')</div>' : '') +
+    '<div class="aksi"><button class="btn sm" data-aksi="rinci" aria-expanded="false">Lihat semua kolom</button><button class="btn sm" data-aksi="banding">' + ik('banding') + (BANDING.indexOf(p) >= 0 ? 'Batal pilih' : 'Bandingkan') + '</button>' + tombolDokumen(p) + '</div><div class="rinci hide"></div></div>';
+}
+function gambarRiwayat(kena) {
+  var K = CARI, luar = '';
+  if (K.kode.length === 1 || K.teks) luar = barisLampiran(K);
+  var belum = K.kode.length === 1 && REF[K.kode[0]] ? P.filter(function (p) { return !p.satker && !p.lampiran.length && p.kl === REF[K.kode[0]][1]; }) : [];
+  $('riwayat').innerHTML = '<h2>' + ik('dok') + '<span class="isi">Riwayat Pengajuan Penyesuaian IKPA</span><span class="chip c-warn">' + rb(HASIL.length) + ' pengajuan</span><button class="btn sm garis" id="btnEkspor"' + (HASIL.length ? '' : ' disabled') + '>' + ik('unduh') + 'Ekspor Excel</button></h2><div id="eksporMsg"></div>' +
+    (belum.length ? kotak('info', 'K/L satker ini juga punya pengajuan gelondongan tanpa daftar satker di database (No ' + belum.map(function (p) { return p.no; }).join(', ') + '). Cek suratnya bila perlu.') : '') +
+    (HASIL.length ? '<div class="garis-waktu">' + HASIL.slice(0, TAMPIL).map(function (p) { return itemRiwayat(p, kena); }).join('') + '</div>' : '<p class="muted">' + (K.kode.length ? 'Belum pernah ada pengajuan untuk satker ini pada saringan yang dipilih.' : 'Tidak ada pengajuan yang cocok. Periksa ejaan atau longgarkan saringan.') + '</p>') +
+    (HASIL.length > TAMPIL ? '<button class="btn" id="btnLagi" style="width:100%">Tampilkan ' + Math.min(20, HASIL.length - TAMPIL) + ' lagi dari ' + rb(HASIL.length - TAMPIL) + '</button>' : '') + luar;
+}
+function cariLampiran(K) {
+  var a = [];
+  Object.keys(L).forEach(function (n) { Object.keys(L[n].baris).forEach(function (i) { var b = L[n].baris[i]; if (K.kode.length ? K.kode.some(function (k) { return (L[n].satker[k] || []).indexOf(+i) >= 0; }) : normDok_(b.join(' ')).indexOf(K.teks) >= 0) a.push([n, +i, b]); }); });
+  return a;
+}
+function barisLampiran(K) {
+  var a = cariLampiran(K); if (!a.length) return '';
+  return '<details style="margin-top:12px"><summary>Data di sheet lampiran (' + a.length + ' baris)</summary>' + a.slice(0, 40).map(function (x) {
+    return '<div class="it" style="margin-top:8px"><b>' + esc(x[0]) + '</b> <span class="muted small">baris ' + (x[1] + 1) + '</span><div class="kv">' + x[2].map(function (v, j) { return v ? kv(esc(rapikan(L[x[0]].judul[j]) || 'Kolom ' + (j + 1)), v) : ''; }).join('') + '</div></div>'; }).join('') + (a.length > 40 ? '<p class="muted small">40 baris pertama ditampilkan; sisanya ikut di Ekspor Excel.</p>' : '') + '</details>';
+}
+function gambarAnalisis() {
+  var el = $('analisis'), manual = BANDING.length === 2, x = manual ? null : PAS[IPAS], a = manual ? BANDING[0] : x && x.a, b = manual ? BANDING[1] : x && x.b, s = '<div class="card"><h2>' + ik('perisai') + '<span class="isi">' + (manual ? 'Perbandingan Pengajuan' : 'Analisis Potensi Duplikasi') + '</span><button class="btn sm garis" data-aksi="cara">' + ik('info') + 'Cara deteksi</button></h2><div class="cara hide">' + CARA + '</div>';
+  if (manual) {
+    var n = nilaiPasangan(a, b), samaS = irisan(satkerPengajuan(a, L), satkerPengajuan(b, L)).length;
+    s += samaS && n ? '<div class="awas">' + ik('awas') + '<div><b>Pasangan ini berpotensi duplikat</b><ul>' + n.alasan.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>' : '<div class="awas aman">' + ik('cek') + '<div><b>Tidak terindikasi duplikat menurut aturan</b><br>' + (samaS ? 'Indikator, periode, atau objeknya berbeda, atau salah satunya ditolak.' : 'Satkernya berbeda.') + '</div></div>';
+  } else if (!X) { el.innerHTML = s + '<p class="muted">Membaca sheet lampiran untuk mencocokkan pengajuan gelondongan…</p></div>'; return; }
+  else if (!x) { el.innerHTML = s + '<div class="awas aman">' + ik('cek') + '<div><b>Tidak ada potensi duplikasi</b><br>pada pengajuan yang sedang ditampilkan. Untuk membandingkan sendiri, klik Bandingkan pada dua pengajuan.</div></div></div>'; return; }
+  else {
+    var belum = PAS.filter(function (y) { return !y.hasil; }).length;
+    s += '<div class="awas">' + ik('awas') + '<div><b>' + rb(belum) + ' dari ' + rb(PAS.length) + ' pasangan belum diperiksa</b><ul>' + x.alasan.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + (x.lintas ? '<li>Diajukan lewat jalur yang berbeda (Satker dan Eselon I)</li>' : '') + '</ul></div></div>' +
+      '<div class="row" style="margin-bottom:8px"><button class="btn sm" data-aksi="mundur"' + (IPAS ? '' : ' disabled') + '>‹ Sebelumnya</button><span class="small">Pasangan <b>' + (IPAS + 1) + '</b> dari ' + rb(PAS.length) + '</span><button class="btn sm" data-aksi="maju"' + (IPAS < PAS.length - 1 ? '' : ' disabled') + '>Berikutnya ›</button><span class="isi"></span><span class="chip ' + (x.level === 'kuat' ? 'c-bad">Indikasi Kuat' : 'c-warn">Perlu Verifikasi') + '</span></div>';
+  }
+  var sat = function (p) { return p.satker ? p.satker + (namaSatker(p.satker) ? ' – ' + namaSatker(p.satker) : '') : p.teksSatker; };
+  var baris = [['Kode Satker', sat], ['Indikator IKPA', function (p) { return p.indikator; }], ['Periode terbaca', function (p) { return p.periode ? p.periode.label : 'belum terbaca'; }], [K_CATATAN, function (p) { return p.r[K_CATATAN]; }], ['Nomor Dokumen', function (p) { return p.r['Nomor Dokumen']; }], ['Nomor ND', function (p) { return p.r['Nomor ND']; }], ['Tanggal ND', function (p) { return p.r['Tanggal ND']; }], ['Sumber', null], ['Pengaju', function (p) { return p.r[K_SUMBER]; }], ['Status', null], ['Keterangan', function (p) { return p.r['Keterangan']; }], ['Exception', function (p) { return p.r['Exception']; }], ['Kronologis', function (p) { return p.r['Kronologis']; }], ['Alasan Penolakan', function (p) { return p.r['Alasan Penolakan']; }]];
+  s += '<table class="banding"><thead><tr><th>Uraian</th><th class="a">Pengajuan A (No ' + esc(a.no) + ')</th><th class="b">Pengajuan B (No ' + esc(b.no) + ')</th></tr></thead><tbody>' + baris.map(function (f) {
+    if (f[0] === 'Sumber') return '<tr><td>Sumber</td><td>' + chipJalur(a.jalur) + '</td><td>' + chipJalur(b.jalur) + '</td></tr>'; if (f[0] === 'Status') return '<tr><td>Status</td><td>' + chipStatus(a.status) + '</td><td>' + chipStatus(b.status) + '</td></tr>';
+    var v = f[1](a) || '', w = f[1](b) || ''; if (!v && !w && f[0] !== K_CATATAN) return '';
+    return '<tr' + (v && normDok_(v) === normDok_(w) && v !== 'belum terbaca' ? ' class="sama"' : '') + '><td>' + f[0].replace('/', '/<wbr>') + '</td>' + [v, w].map(function (t) { return '<td class="asli">' + (f[0] === 'Kronologis' && t.length > 300 ? '<div class="gulir" tabindex="0">' + esc(t) + '</div>' : esc(t) || '-') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table><p class="catat">Baris merah muda: isinya sama di kedua pengajuan.' + (x && x.satker.length > 1 ? ' ' + x.satker.length + ' satker ada di kedua lampiran.' : x && x.lampiran ? ' Satker ' + esc(x.satker[0]) + (namaSatker(x.satker[0]) ? ' – ' + esc(namaSatker(x.satker[0])) : '') + ' tercantum di sheet "' + esc(x.lampiran) + '".' : '') + '</p>' +
+    '<div class="aksi">' + tombolDokumen(a, ' (A)') + tombolDokumen(b, ' (B)') + (manual ? '<button class="btn sm" data-aksi="tutup">Tutup perbandingan</button>' : '') + '</div>';
+  if (x) {
+    var v = x.periksa;
+    s += '<div class="periksa"><b>Pemeriksaan manual</b>' + (v ? '<div class="msg ' + (v.hasil === 'bukan' ? 'ok' : 'bad') + '" style="margin:7px 0">' + (v.hasil === 'bukan' ? 'Bukan duplikasi' : 'Duplikasi') + ', diperiksa ' + esc(v.oleh || '-') + ' pada ' + esc(new Date(v.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })) + (v.catatan ? '. Catatan: ' + esc(v.catatan) : '') + '</div><button class="btn sm" data-aksi="batal">Batalkan pemeriksaan</button>' :
+      '<div class="row"><input id="vNama" placeholder="Nama pemeriksa" aria-label="Nama pemeriksa" maxlength="60" style="width:160px" value="' + esc(namaTersimpan()) + '"><input id="vCatatan" class="isi" placeholder="Catatan (opsional)" aria-label="Catatan pemeriksaan" maxlength="500"></div><div class="row"><button class="btn pri" data-aksi="v-bukan">' + ik('cek') + 'Tandai: bukan duplikasi</button><button class="btn garis" data-aksi="v-duplikat">Tandai: duplikasi</button></div>') + '<div id="vMsg"></div></div>';
+  }
+  el.innerHTML = s + '</div>';
+}
+var CARA = '<b>Dua pengajuan dianggap berpotensi duplikat bila:</b><ol><li>satkernya sama. Surat gelondongan Eselon I dicocokkan lewat daftar satker di sheet lampiran;</li><li>indikatornya sama;</li><li>periodenya beririsan atau belum terbaca. Periode dibaca dari Perbaikan/Catatan, lalu Nomor Dokumen, lalu Kronologis;</li><li>KRO, jenis belanja, atau nomor revisinya tidak jelas berbeda;</li><li>tidak ada yang berstatus Ditolak.</li></ol><p style="margin:6px 0 0"><b>Indikasi Kuat</b>: ditambah nomor ND, nomor dokumen, revisi, atau isi catatan yang sama. Selebihnya <b>Perlu Verifikasi</b>. Hasil ini penanda awal; keputusan tetap pada pemeriksa.</p>';
+function namaTersimpan() { try { return localStorage.getItem('penyesuaian_nama') || ''; } catch (e) { return ''; } }
+async function simpanPeriksa(hasil) {
+  var x = PAS[IPAS], nama = hasil ? $('vNama').value.trim() : '', data = hasil ? { hasil: hasil, oleh: nama, catatan: $('vCatatan').value.trim(), waktu: new Date().toISOString() } : null, tk = token;
+  if (hasil && !nama) { $('vMsg').innerHTML = kotak('bad', 'Isi nama pemeriksa dulu, supaya tim tahu siapa yang memeriksa.'); $('vNama').focus(); return; }
+  document.querySelectorAll('.periksa button').forEach(function (b) { b.disabled = true; });
+  var r = null; try { r = await fetch(FIREBASE + JALUR_PERIKSA + '/t' + TAHUN + '/' + encodeURIComponent(x.kunci) + '.json', data ? { method: 'PUT', body: JSON.stringify(data) } : { method: 'DELETE' }); } catch (e) { }
+  if (tk !== token) return;
+  if (!r || !r.ok) { gambarAnalisis(); $('vMsg').innerHTML = kotak('bad', 'Gagal menyimpan ke Toring' + (r ? ' (kode ' + r.status + ')' : '') + '. Tanda belum tercatat.'); return; }
+  if (hasil) try { localStorage.setItem('penyesuaian_nama', nama); } catch (e) { }
+  if (data) PERIKSA[x.kunci] = data; else delete PERIKSA[x.kunci];
+  terapkanPeriksa(); gambarDashboard(); cari(); IPAS = Math.min(data ? IPAS : Math.max(0, PAS.indexOf(x)), Math.max(0, PAS.length - 1)); gambarAnalisis();
+}
+async function ekspor() {
+  var b = $('btnEkspor'), teksPer = {}; b.disabled = true; $('eksporMsg').innerHTML = kotak('info', 'Menyiapkan file Excel…');
+  PAS.forEach(function (x) { [[x.a, x.b], [x.b, x.a]].forEach(function (y) { (teksPer[y[0].i] = teksPer[y[0].i] || []).push('No ' + y[1].no + ' (' + (x.level === 'kuat' ? 'indikasi kuat' : 'perlu verifikasi') + (x.hasil ? ', ' + (x.hasil === 'bukan' ? 'bukan duplikasi' : 'duplikasi') : '') + ')'); }); });
+  var sheet = [{ nama: 'Riwayat Pengajuan', isi: [KOLOM.concat(['Jalur', 'Nama Satker', 'Periode terbaca', 'Sheet lampiran', 'Potensi duplikasi dengan'])].concat(HASIL.map(function (p) { return KOLOM.map(function (k) { return p.r[k]; }).concat([p.jalur, namaSatker(p.satker), p.periode ? p.periode.label : '', p.lampiran.map(function (l) { return l.sheet; }).join(', '), (teksPer[p.i] || []).join('; ').slice(0, 32000)]); })) }];
+  if (PAS.length) sheet.push({ nama: 'Potensi Duplikasi', isi: [['Klasifikasi', 'Lintas jalur', 'Satker', 'Indikator', 'No A', 'Nomor ND A', 'Jalur A', 'Status A', 'Perbaikan/Catatan A', 'No B', 'Nomor ND B', 'Jalur B', 'Status B', 'Perbaikan/Catatan B', 'Dasar deteksi', 'Hasil pemeriksaan', 'Pemeriksa', 'Catatan pemeriksaan', 'Waktu periksa']].concat(PAS.map(function (x) {
+    var v = x.periksa || {}, s = function (p) { return [p.no, p.r['Nomor ND'], p.jalur, p.status, p.r[K_CATATAN]]; }; return [x.level === 'kuat' ? 'Indikasi Kuat' : 'Perlu Verifikasi', x.lintas ? 'Ya' : 'Tidak', x.satker.length > 1 ? x.satker.length + ' satker' : x.satker[0], x.a.indikator].concat(s(x.a), s(x.b), [x.alasan.join('; '), x.hasil === 'bukan' ? 'Bukan duplikasi' : x.hasil ? 'Duplikasi' : 'Belum diperiksa', v.oleh || '', v.catatan || '', v.waktu || '']); })) });
+  var lam = CARI.kode.length || CARI.teks ? cariLampiran(CARI) : [];
+  if (lam.length) sheet.push({ nama: 'Data Lampiran', isi: [['Sheet', 'Baris', 'Kolom', 'Isi']].concat(lam.reduce(function (a, x) { x[2].forEach(function (v, j) { if (v) a.push([x[0], x[1] + 1, rapikan(L[x[0]].judul[j]) || 'Kolom ' + (j + 1), v]); }); return a; }, [])) });
+  try {
+    var h = await suruh({ aksi: 'ekspor', sheet: sheet }), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h.buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = 'Riwayat Penyesuaian IKPA ' + TAHUN + (CARI.kosong ? '' : ' - ' + rapikan($('q').value).replace(/[^\w .-]+/g, '_').slice(0, 50)) + '.xlsx'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    if ($('eksporMsg')) $('eksporMsg').innerHTML = kotak('ok', rb(HASIL.length) + ' pengajuan diekspor: ' + a.download);
+  } catch (e) { if ($('eksporMsg')) $('eksporMsg').innerHTML = kotak('bad', 'Ekspor gagal: ' + e.message); }
+  if ($('btnEkspor')) $('btnEkspor').disabled = false;
+}
+
+/* ===== LINK DATABASE PER TAHUN ===== */
+async function simpanLink() {
+  var m = $('linkMsg'), th = $('tahunBaru').value.trim(), db = idDariLink($('link').value);
+  if (!/^20\d\d$/.test(th)) { m.innerHTML = kotak('bad', 'Isi tahun database, misalnya 2027.'); return; }
+  if (!db) { m.innerHTML = kotak('bad', 'Link tidak dikenali. Salin link Google Sheet dari bilah alamat (…/spreadsheets/d/…).'); return; }
+  $('btnSimpan').disabled = true; m.innerHTML = kotak('info', 'Memeriksa database…');
+  try {
+    var isi = susun((await bacaDb(db)).rows, +th), thIsi = urutkan(hitungPer(isi, function (p) { return p.tgl && p.tgl.t; }))[0];   // hanya link yang terbukti terbaca yang disimpan
+    if (thIsi && thIsi[0] !== th && thIsi[1] > isi.length / 2) throw new Error('Isi database ini kebanyakan bertanggal ' + thIsi[0] + ', bukan ' + th + '. Periksa lagi tahun atau link-nya.');
+    var r = null; try { r = await fetch(FIREBASE + JALUR_LINK + '/t' + th + '.json', { method: 'PUT', body: JSON.stringify({ id: db.id, gid: db.gid, diubah: new Date().toISOString() }) }); } catch (e) { }
+    if (!r || !r.ok) throw new Error('Database terbaca, tetapi link gagal disimpan ke penyimpanan Toring' + (r ? ' (kode ' + r.status + ')' : '') + '. Tahun ' + th + ' belum berubah untuk pengguna lain.');
+    DAFTAR[th] = db; $('link').value = $('tahunBaru').value = '';
+    if (+th < +TAHUN) { isiTahun(); m.innerHTML = kotak('ok', 'Link ' + th + ' tersimpan. Tampilan tetap di ' + TAHUN + '; pilih ' + th + ' pada saringan Tahun untuk membukanya.'); LALU = null; if (P) gambarDashboard(); muatLalu(token); }
+    else { TAHUN = th; m.innerHTML = ''; $('kartuLink').classList.add('hide'); $('fPeriode').innerHTML = ''; muat(); }
+  } catch (e) { m.innerHTML = kotak('bad', e.message); }
+  $('btnSimpan').disabled = false;
+}
+
+/* ===== PENGHUBUNG ===== */
+function bukaTab(n) { [1, 2].forEach(function (i) { $('hal' + i).classList.toggle('hide', i !== n); $('tab' + i).setAttribute('aria-selected', i === n); $('tab' + i).tabIndex = i === n ? 0 : -1; }); }
+$('tab1').innerHTML = ik('batang') + 'Dashboard Penyesuaian'; $('tab2').innerHTML = ik('cari') + 'Cek Riwayat &amp; Duplikasi'; $('btnMuat').innerHTML = ik('ulang') + 'Muat Ulang'; $('btnCari').innerHTML = ik('cari') + 'Cek Riwayat';
+$('tab1').onclick = function () { bukaTab(1); }; $('tab2').onclick = function () { bukaTab(2); };
+document.querySelector('.tabs').onkeydown = function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var n = $('hal1').classList.contains('hide') ? 1 : 2; bukaTab(n); $('tab' + n).focus(); } };
+['fPeriode', 'fJalur', 'fSumber'].forEach(function (i) { $(i).onchange = function () { if (P) gambarDashboard(); }; });
+['cInd', 'cStatus', 'cJalur', 'cPot'].forEach(function (i) { $(i).onchange = mulaiCari; });
+document.querySelectorAll('.pilihTahun').forEach(function (s) { s.onchange = function () { TAHUN = s.value; $('fPeriode').innerHTML = ''; muat(); }; });
+document.querySelectorAll('input[name=m]').forEach(function (r) { r.onchange = function () { gantiMode(); mulaiCari(); }; });
+$('q').oninput = saran; $('q').onkeydown = function (e) { if (e.key === 'Enter') mulaiCari(); }; $('q').onchange = mulaiCari;
+$('btnCari').onclick = mulaiCari; $('btnMuat').onclick = muat; $('btnSimpan').onclick = simpanLink; $('link').onkeydown = function (e) { if (e.key === 'Enter') simpanLink(); };
+$('btnBersih').onclick = function () { $('q').value = $('cInd').value = $('cStatus').value = $('cJalur').value = $('cPot').value = ''; mulaiCari(); };
+function bukaLink(th) { $('kartuLink').classList.remove('hide'); $('linkMsg').innerHTML = ''; $('tahunBaru').value = th; $('link').focus(); }
+$('btnLink').onclick = function () { if (!$('kartuLink').classList.contains('hide')) $('kartuLink').classList.add('hide'); else bukaLink(DAFTAR[+TAHUN - 1] ? Math.max.apply(null, Object.keys(DAFTAR)) + 1 : +TAHUN - 1); };
+$('hal1').addEventListener('click', function (e) { var l = e.target.closest('[data-link]'); if (l) return bukaLink(l.dataset.link); var t = e.target.closest('[data-ke]'); if (t) lompat(t.dataset.ke); });
+$('hal1').addEventListener('keydown', function (e) { var t = e.target.closest('tr[data-ke]'); if (t && e.key === 'Enter') lompat(t.dataset.ke); });
+$('riwayat').onclick = function (e) {
+  if (e.target.closest('#btnEkspor')) return ekspor(); if (e.target.closest('#btnLagi')) { TAMPIL += 20; return cari(); }
+  var b = e.target.closest('[data-aksi]'), it = e.target.closest('.it'); if (!b || !it) return; var p = P[+it.dataset.i], ak = b.dataset.aksi;
+  if (ak === 'rinci') { var d = it.querySelector('.rinci'), buka = d.classList.toggle('hide'); b.setAttribute('aria-expanded', !buka); b.textContent = buka ? 'Lihat semua kolom' : 'Tutup rincian'; d.innerHTML = buka ? '' : '<div class="kv">' + KOLOM.map(function (k) { return kv(esc(k), p.r[k], String(p.r[k]).length > 45); }).join('') + '</div>'; }
+  if (ak === 'banding') { var j = BANDING.indexOf(p); if (j >= 0) BANDING.splice(j, 1); else { if (BANDING.length === 2) BANDING.shift(); BANDING.push(p); } cari(); if (BANDING.length === 2) $('analisis').scrollIntoView({ block: 'nearest' }); }
+  if (ak === 'pas') { BANDING = []; IPAS = Math.max(0, PAS.findIndex(function (x) { return x.hasil !== 'bukan' && (x.a === p || x.b === p); })); gambarAnalisis(); $('analisis').scrollIntoView({ block: 'nearest' }); }
+};
+$('analisis').onclick = function (e) {
+  var b = e.target.closest('[data-aksi]'); if (!b) return; var ak = b.dataset.aksi;
+  if (ak === 'cara') $('analisis').querySelector('.cara').classList.toggle('hide'); if (ak === 'mundur') { IPAS--; gambarAnalisis(); } if (ak === 'maju') { IPAS++; gambarAnalisis(); }
+  if (ak === 'tutup') { BANDING = []; cari(); } if (ak === 'batal') simpanPeriksa(''); if (ak === 'v-bukan') simpanPeriksa('bukan'); if (ak === 'v-duplikat') simpanPeriksa('duplikat');
+};
+gantiMode();
+ambilDaftar().then(function () { TAHUN = Object.keys(DAFTAR).sort().pop(); muat(); });
+
+</script>
+</body>
+</html>
