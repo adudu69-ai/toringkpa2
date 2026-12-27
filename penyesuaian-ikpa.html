@@ -126,7 +126,7 @@ summary{cursor:pointer;font-weight:600;color:var(--rd)}
         <label>Indikator IKPA<select id="cInd" style="width:155px"></select></label>
         <label>Status<select id="cStatus"><option value="">Semua Status</option><option>Disetujui</option><option>Ditolak</option><option>Pending</option></select></label>
         <label>Sumber Pengajuan<select id="cJalur"><option value="">Semua Sumber</option><option>Satker</option><option>Eselon I</option></select></label>
-        <label>Potensi Duplikasi<select id="cPot" style="width:135px"><option value="">Semua</option><option value="ada">Hanya yang berpotensi</option><option value="lintas">Hanya lintas jalur</option></select></label>
+        <label>Potensi Duplikasi<select id="cPot" style="width:135px"><option value="">Semua</option><option value="ada">Hanya yang berpotensi</option></select></label>
         <button class="btn pri" id="btnCari"></button>
       </div>
     </div>
@@ -324,6 +324,7 @@ function bacaTanggal(s) { var m = fmtTgl(s).match(/^(\d\d)-(\d\d)-(\d{4})$/); re
 function susun(rows, tahun) {
   var namaS = {};
   var P = rows.map(function (r, i) {
+    if (!(K_CATATAN in r) && 'Perbaikan' in r) r[K_CATATAN] = r['Perbaikan'];   // judul kolom di database 2025 dan 2024
     var kode = kodeSatkerDb(r['Kode Satker']), sumber = r[K_SUMBER] || '', kanwil = sumber.match(/Kanwil DJPb[^\n]*/i), t = bacaTanggal(r['Tanggal ND']);
     var jalur = kanwil || /WPB|KPN/i.test(r['Nomor ND']) ? 'Satker' : 'Eselon I', nm = rapikan(kanwil && jalur === 'Satker' ? kanwil[0] : sumber), ks = kunciSumber(nm);
     (namaS[ks] = namaS[ks] || {})[nm] = (namaS[ks][nm] || 0) + 1;
@@ -339,6 +340,23 @@ function susun(rows, tahun) {
   var tampil = {}; Object.keys(namaS).forEach(function (k) { tampil[k] = Object.keys(namaS[k]).sort(function (a, b) { return namaS[k][b] - namaS[k][a]; })[0]; });
   P.forEach(function (p) { p.namaSumber = tampil[p.sumber]; });
   return P;
+}
+
+/** Database lama tidak punya sheet "ref KL" → pakai milik tahun lain. {kode satker: [nama, kode K/L, nama K/L]} */
+async function bacaRefLain(dbs) {
+  for (var i = 0; i < dbs.length; i++) {
+    var R = await ambilCsv(urlSheet(dbs[i]) + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent('ref KL')), h = R ? R[0].map(rapikan) : [], ref = {};
+    var k = ['SATKER', 'NMSATKER', 'KL', 'NMDEPT'].map(function (n) { return h.indexOf(n); });
+    if (k.indexOf(-1) >= 0) continue;
+    R.slice(1).forEach(function (r) { if (/^\d{5,6}$/.test(r[k[0]])) ref[pad_(r[k[0]], 6)] = [r[k[1]], /^\d{1,3}$/.test(r[k[2]]) ? pad_(r[k[2]], 3) : '', r[k[3]]]; });
+    return ref;
+  }
+  return {};
+}
+/** Mengisi K/L yang tidak tercatat di baris database, dari kode satkernya. */
+function lengkapiKl(P, L, ref) {
+  P.forEach(function (p) { var r = ref[p.satker]; if (!p.kl && r && r[1]) { p.kl = r[1]; p.namaKl = judulKata(r[2]); } });
+  Object.keys(L).forEach(function (n) { var h = {}; Object.keys(L[n].satker).forEach(function (k) { if (ref[k]) h[ref[k][1]] = (h[ref[k][1]] || 0) + 1; }); L[n].kl = h; });
 }
 
 /* ---- sheet lampiran ↔ baris gelondongan ("33 Satker lingkup …") ---- */
@@ -529,6 +547,8 @@ async function muat() {
     if (tk !== token) return;
     L = h.lampiran; REF = h.ref; LAMP = 'ok';
   } catch (e) { if (tk !== token) return; LAMP = 'Sheet lampiran dan nama satker tidak terbaca (' + (e.message || e) + '). Potensi duplikasi hanya dihitung dari baris yang punya kode satker; klik Muat Ulang untuk mencoba lagi.'; }
+  if (!Object.keys(REF).length) { var rl = await bacaRefLain(Object.keys(DAFTAR).sort().reverse().filter(function (t) { return t !== TAHUN; }).map(function (t) { return DAFTAR[t]; })); if (tk !== token) return; REF = rl; }
+  lengkapiKl(P, L, REF);
   PERIKSA = await periksa; if (tk !== token) return;
   tautkanLampiran(P, L); X = cariPasangan(P, L); terapkanPeriksa();
   var ps = (LAMP !== 'ok' ? kotak('warn', LAMP) : '') + (PERIKSA._gagal ? kotak('warn', 'Hasil pemeriksaan tim tidak terbaca (' + PERIKSA._gagal + '), jadi semua pasangan tampil sebagai belum diperiksa.') : '');
@@ -585,7 +605,7 @@ function gambarDashboard() {
     '<div class="card tren"><h2>' + ik('tren') + '<span>Tren Pengajuan Penyesuaian IKPA</span></h2>' + svgTren(D, per) + '<p class="catat">Jumlah pengajuan per bulan Tanggal Surat/Nota Dinas.' + (luar ? ' ' + luar + ' pengajuan ber-ND tahun lain dihitung di Januari/Desember.' : '') + (tanpaTgl ? ' ' + tanpaTgl + ' pengajuan tanpa Tanggal ND tidak tergambar.' : '') + '</p></div>' +
     '<div class="card"><h2>' + ik('batang') + '<span>Komposisi Pengajuan per Jalur</span></h2>' + donat(D) + '</div>' +
     '<div class="card"><h2>' + ik('dok') + '<span>Distribusi Pengajuan per Indikator</span></h2><table><thead><tr><th>Indikator IKPA</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perInd, function (x, i, b) { return tr(x, x[0], 'ind:' + x[0]) + '<td>' + esc(x[0]) + '</td>' + b + '</tr>'; }) + '</tbody></table></div></div>' +
-    '<div class="g3b"><div class="card"><h2>' + ik('gedung') + '<span>Top 5 Pengajuan per K/L</span></h2><table><thead><tr><th>No.</th><th>Kementerian/Lembaga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perKl.slice(0, 5), function (x, i, b) { return tr(x, nmKl[x[0]], 'kl:' + x[0] + ' – ' + nmKl[x[0]]) + '<td>' + (i + 1) + '.</td><td>' + esc(nmKl[x[0]]) + '</td>' + b + '</tr>'; }) + '</tbody></table>' + tanpa(function (p) { return p.kl; }, 'tanpa kode K/L (#N/A di database)') + '</div>' +
+    '<div class="g3b"><div class="card"><h2>' + ik('gedung') + '<span>Top 5 Pengajuan Satker per K/L</span></h2><table><thead><tr><th>No.</th><th>Kementerian/Lembaga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perKl.slice(0, 5), function (x, i, b) { return tr(x, nmKl[x[0]], 'kl:' + x[0] + ' – ' + nmKl[x[0]]) + '<td>' + (i + 1) + '.</td><td>' + esc(nmKl[x[0]]) + '</td>' + b + '</tr>'; }) + '</tbody></table>' + tanpa(function (p) { return p.kl; }, X ? 'yang K/L-nya tidak tercatat di database' : 'masih dicocokkan K/L-nya, jadi') + '</div>' +
     '<div class="card"><h2>' + ik('gedung') + '<span>Top 5 Pengajuan per KPPN</span></h2><table><thead><tr><th>No.</th><th>Kode</th><th>Nama KPPN</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>' + baris(perKppn.slice(0, 5), function (x, i, b) { return tr(x, namaKppn(x[0]), 'kppn:' + x[0] + ' – ' + namaKppn(x[0])) + '<td>' + (i + 1) + '.</td><td>' + x[0] + '</td><td>' + esc(namaKppn(x[0]).replace('KPPN ', '')) + '</td>' + b + '</tr>'; }) + '</tbody></table>' + tanpa(function (p) { return p.kppn; }, 'tanpa kode KPPN') + '</div>' +
     '<div class="card"><h2>' + ik('kal') + '<span>Status per Periode Pengajuan</span></h2>' + tabelStatus(D) + '</div></div>';
 }
@@ -607,7 +627,7 @@ function svgTren(D, per) {
   s += '<path d="M' + x(0) + ',' + y(0) + ' L' + garis + ' L' + x(bl.length - 1) + ',' + y(0) + 'Z" fill="#C0392B" opacity=".1"/><path d="M' + garis + '" fill="none" stroke="#C0392B" stroke-width="2" stroke-linejoin="round"/>';
   bl.forEach(function (p, i) {
     var lebar = bl.length > 1 ? (W - kiri - 32) / (bl.length - 1) : 80;
-    s += '<circle cx="' + x(i) + '" cy="' + y(p[1]) + '" r="4.500" fill="#C0392B" stroke="#fff" stroke-width="2"/><text class="n" x="' + x(i) + '" y="' + (y(p[1]) + (i && i < bl.length - 1 && p[1] < bl[i - 1][1] && p[1] < bl[i + 1][1] ? 20 : -11)) + '" text-anchor="middle">' + rb(p[1]) + '</text><text x="' + x(i) + '" y="' + (H - 7) + '" text-anchor="middle">' + BLN[p[0] - 1] + '</text>' +
+    s += '<circle cx="' + x(i) + '" cy="' + y(p[1]) + '" r="4.500" fill="#C0392B" stroke="#fff" stroke-width="2"/><text class="n" x="' + x(i) + '" y="' + (y(p[1]) + (i && i < bl.length - 1 && p[1] < bl[i - 1][1] && p[1] < bl[i + 1][1] && y(p[1]) + 22 < y(0) ? 20 : -11)) + '" text-anchor="middle">' + rb(p[1]) + '</text><text x="' + x(i) + '" y="' + (H - 7) + '" text-anchor="middle">' + BLN[p[0] - 1] + '</text>' +
       '<rect x="' + (x(i) - lebar / 2) + '" y="0" width="' + lebar + '" height="' + H + '" fill="transparent" data-tip="' + rb(p[1]) + ' pengajuan|' + judulKata(BLN_NAMA_[p[0] - 1]) + ' ' + TAHUN + '"/>';
   });
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tren pengajuan per bulan: ' + bl.map(function (p) { return BLN[p[0] - 1] + ' ' + p[1]; }).join(', ') + '">' + s + '</svg>';
@@ -674,10 +694,10 @@ function cari() {
   (X || []).forEach(function (x) { if (x.hasil !== 'bukan') [x.a, x.b].forEach(function (p) { (kena[p.i] = kena[p.i] || []).push(x); }); });
   HASIL = P.filter(function (p) {
     return K.uji(p) && (!ind || p.indikator === ind) && (!st || (st === 'Pending' ? p.status !== 'Disetujui' && p.status !== 'Ditolak' : p.status === st)) && (!jl || p.jalur === jl) &&
-      (!pot || (kena[p.i] || []).some(function (x) { return pot === 'ada' || x.lintas; }));
+      (!pot || kena[p.i]);
   }).sort(function (a, b) { return (b.tgl ? b.tgl.urut : '') < (a.tgl ? a.tgl.urut : '') ? -1 : (b.tgl ? b.tgl.urut : '') > (a.tgl ? a.tgl.urut : '') ? 1 : b.i - a.i; });
   var ada = {}; HASIL.forEach(function (p) { ada[p.i] = 1; });
-  PAS = (X || []).filter(function (x) { return (ada[x.a.i] || ada[x.b.i]) && (!K.kode.length || x.satker.some(function (k) { return K.kode.indexOf(k) >= 0; })) && (pot !== 'lintas' || x.lintas); });
+  PAS = (X || []).filter(function (x) { return (ada[x.a.i] || ada[x.b.i]) && (!K.kode.length || x.satker.some(function (k) { return K.kode.indexOf(k) >= 0; })); });
   PAS = PAS.filter(function (x) { return !x.hasil; }).concat(PAS.filter(function (x) { return x.hasil; }));   // yang belum diperiksa didahulukan
   gambarKepala(kena); gambarRiwayat(kena); gambarAnalisis();
 }
@@ -700,13 +720,14 @@ function itemRiwayat(p, kena) {
     '<div class="aksi"><button class="btn sm" data-aksi="rinci" aria-expanded="false">Lihat semua kolom</button><button class="btn sm" data-aksi="banding">' + ik('banding') + (BANDING.indexOf(p) >= 0 ? 'Batal pilih' : 'Bandingkan') + '</button>' + tombolDokumen(p) + '</div><div class="rinci hide"></div></div>';
 }
 function gambarRiwayat(kena) {
-  var K = CARI, luar = '';
+  // tanpa pencarian dan saringan: cukup 10 pengajuan terbaru
+  var K = CARI, luar = '', awal = K.kosong && !['cInd', 'cStatus', 'cJalur', 'cPot'].some(function (i) { return $(i).value; }) && HASIL.length > 10, n = awal ? 10 : TAMPIL;
   if (K.kode.length === 1 || K.teks) luar = barisLampiran(K);
   var belum = K.kode.length === 1 && REF[K.kode[0]] ? P.filter(function (p) { return !p.satker && !p.lampiran.length && p.kl === REF[K.kode[0]][1]; }) : [];
-  $('riwayat').innerHTML = '<h2>' + ik('dok') + '<span class="isi">Riwayat Pengajuan Penyesuaian IKPA</span><span class="chip c-warn">' + rb(HASIL.length) + ' pengajuan</span><button class="btn sm garis" id="btnEkspor"' + (HASIL.length ? '' : ' disabled') + '>' + ik('unduh') + 'Ekspor Excel</button></h2><div id="eksporMsg"></div>' +
+  $('riwayat').innerHTML = '<h2>' + ik('dok') + '<span class="isi">Pengajuan Terbaru</span><span class="chip c-warn">' + (awal ? n + ' terbaru dari ' : '') + rb(HASIL.length) + ' pengajuan</span><button class="btn sm garis" id="btnEkspor"' + (HASIL.length ? '' : ' disabled') + '>' + ik('unduh') + 'Ekspor Excel</button></h2><div id="eksporMsg"></div>' +
     (belum.length ? kotak('info', 'K/L satker ini juga punya pengajuan gelondongan tanpa daftar satker di database (No ' + belum.map(function (p) { return p.no; }).join(', ') + '). Cek suratnya bila perlu.') : '') +
-    (HASIL.length ? '<div class="garis-waktu">' + HASIL.slice(0, TAMPIL).map(function (p) { return itemRiwayat(p, kena); }).join('') + '</div>' : '<p class="muted">' + (K.kode.length ? 'Belum pernah ada pengajuan untuk satker ini pada saringan yang dipilih.' : 'Tidak ada pengajuan yang cocok. Periksa ejaan atau longgarkan saringan.') + '</p>') +
-    (HASIL.length > TAMPIL ? '<button class="btn" id="btnLagi" style="width:100%">Tampilkan ' + Math.min(20, HASIL.length - TAMPIL) + ' lagi dari ' + rb(HASIL.length - TAMPIL) + '</button>' : '') + luar;
+    (HASIL.length ? '<div class="garis-waktu">' + HASIL.slice(0, n).map(function (p) { return itemRiwayat(p, kena); }).join('') + '</div>' : '<p class="muted">' + (K.kode.length ? 'Belum pernah ada pengajuan untuk satker ini pada saringan yang dipilih.' : 'Tidak ada pengajuan yang cocok. Periksa ejaan atau longgarkan saringan.') + '</p>') +
+    (awal ? '<p class="catat">Cari satker, nomor ND, K/L, atau KPPN di atas untuk melihat pengajuan lainnya.</p>' : HASIL.length > TAMPIL ? '<button class="btn" id="btnLagi" style="width:100%">Tampilkan ' + Math.min(20, HASIL.length - TAMPIL) + ' lagi dari ' + rb(HASIL.length - TAMPIL) + '</button>' : '') + luar;
 }
 function cariLampiran(K) {
   var a = [];
